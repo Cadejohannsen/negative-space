@@ -1,0 +1,26 @@
+block 1/24 4s
+block 2/24 8s
+block 3/24 13s
+block 4/24 17s
+block 5/24 21s
+block 6/24 25s
+block 7/24 30s
+block 8/24 35s
+block 9/24 40s
+block 10/24 45s
+block 11/24 50s
+block 12/24 55s
+block 13/24 61s
+block 14/24 66s
+block 15/24 71s
+block 16/24 77s
+block 17/24 82s
+block 18/24 87s
+block 19/24 93s
+block 20/24 98s
+block 21/24 104s
+block 22/24 109s
+block 23/24 115s
+block 24/24 120s
+h=1 n=15000 always_up=51.6 plain=51.2 calibrated=51.6 (months>50 18/25)  calls_down=5.6%  signal_share=25.5% signal_acc=52.1%  bull_acc=52.3 n=3752  bear_acc=44.7 n=76  slope=0.11
+h=5 n=14880 always_up=53.0 plain=51.3 calibrated=53.0 (months>50 18/25)  calls_down=1.0%  signal_share=22.0% signal_acc=52.5%  bull_acc=52.5 n=3278  bear_acc=nan n=0  slope=0.19

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+__pycache__/
+*.pyc
+venv/
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+
+# Local-only copies (the backup holds a copy of the user database)
+_backup_before_new_model/
+# Windows shortcut
+*.url

@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1310" viewBox="0 0 2000 1310" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D9733A"/>
+    </marker>
+    <style>
+      .panel{fill:#1F1815;stroke:#3A2E28;stroke-width:2}
+      .hot{fill:#1F1815;stroke:#D9733A;stroke-width:2}
+      .eye{fill:#D9733A;font-size:15px;font-weight:700;letter-spacing:3px}
+      .h{fill:#F7F3EF;font-size:26px;font-weight:700}
+      .sub{fill:#8F857E;font-size:15px}
+      .sec{fill:#D9733A;font-size:16px;font-weight:700;letter-spacing:1px}
+      .t{fill:#F7F3EF;font-size:17px}
+      .m{fill:#B5ABA4;font-size:15px}
+      .chip{fill:#2A201B;stroke:#4A3A32;stroke-width:1}
+      .ct{fill:#F7F3EF;font-size:14px;text-anchor:middle}
+      .line{stroke:#D9733A;stroke-width:3;fill:none}
+      .lbl{fill:#F7F3EF;font-size:14px;text-anchor:middle}
+      .box{fill:#2A201B;stroke:#4A3A32;stroke-width:1.5}
+      .bt{fill:#F7F3EF;font-size:14px;text-anchor:middle}
+      .num{fill:#14100E;font-size:15px;font-weight:700;text-anchor:middle}
+    </style>
+  </defs>
+
+  <rect width="2000" height="1310" fill="#14100E"/>
+
+  <!-- Title -->
+  <text x="40" y="62" fill="#F7F3EF" font-size="40" font-weight="700">MarketMag — how the whole project works</text>
+  <text x="40" y="94" class="sub" font-size="18">From the tech stack to what happens when you use the app</text>
+
+  <!-- ============ COLUMN 1: user, launcher, tests ============ -->
+  <rect x="40" y="130" width="280" height="200" rx="14" class="hot"/>
+  <text x="64" y="168" class="eye">YOU</text>
+  <text x="64" y="203" class="h">Web browser</text>
+  <text x="64" y="236" class="m">Scroll the intro, log in,</text>
+  <text x="64" y="258" class="m">browse stocks, read</text>
+  <text x="64" y="280" class="m">forecasts, change settings</text>
+
+  <rect x="40" y="370" width="280" height="250" rx="14" class="panel"/>
+  <text x="64" y="408" class="eye">STARTING THE APP</text>
+  <text x="64" y="443" class="h">START_HERE.bat</text>
+  <text x="64" y="478" class="m">1. Installs anything missing</text>
+  <text x="64" y="503" class="m">2. Starts the backend</text>
+  <text x="64" y="528" class="m">3. Starts the frontend</text>
+  <text x="64" y="553" class="m">4. Opens localhost:5173</text>
+
+  <rect x="40" y="660" width="280" height="260" rx="14" class="panel"/>
+  <text x="64" y="698" class="eye">TESTS</text>
+  <text x="64" y="733" class="h">Automated checks</text>
+  <text x="64" y="768" class="t">pytest — 41 backend tests</text>
+  <text x="64" y="792" class="m">features, data leakage,</text>
+  <text x="64" y="814" class="m">API, auth, market calendar</text>
+  <text x="64" y="848" class="t">Vitest — frontend</text>
+  <text x="64" y="872" class="m">formatting and theme logic</text>
+
+  <!-- ============ COLUMN 2: frontend ============ -->
+  <rect x="400" y="130" width="490" height="790" rx="14" class="panel"/>
+  <text x="426" y="168" class="eye">FRONTEND</text>
+  <text x="426" y="203" class="h">React app in the browser</text>
+  <text x="426" y="228" class="sub">localhost:5173 in development · stocksight/frontend</text>
+
+  <rect x="426" y="248" width="92" height="30" rx="15" class="chip"/><text x="472" y="268" class="ct">React 18</text>
+  <rect x="526" y="248" width="104" height="30" rx="15" class="chip"/><text x="578" y="268" class="ct">TypeScript</text>
+  <rect x="638" y="248" width="62" height="30" rx="15" class="chip"/><text x="669" y="268" class="ct">Vite</text>
+  <rect x="708" y="248" width="120" height="30" rx="15" class="chip"/><text x="768" y="268" class="ct">Tailwind CSS</text>
+  <rect x="426" y="286" width="126" height="30" rx="15" class="chip"/><text x="489" y="306" class="ct">React Router</text>
+  <rect x="560" y="286" width="98" height="30" rx="15" class="chip"/><text x="609" y="306" class="ct">Recharts</text>
+  <rect x="666" y="286" width="76" height="30" rx="15" class="chip"/><text x="704" y="306" class="ct">Axios</text>
+
+  <text x="426" y="362" class="sec">PAGES (src/pages)</text>
+  <text x="426" y="392" class="t">Intro <tspan class="m">— scroll animation, first on launch</tspan></text>
+  <text x="426" y="420" class="t">Login / Register <tspan class="m">— accounts</tspan></text>
+  <text x="426" y="448" class="t">Home <tspan class="m">— market strip, top AI picks</tspan></text>
+  <text x="426" y="476" class="t">Dashboard <tspan class="m">— widgets you arrange</tspan></text>
+  <text x="426" y="504" class="t">Stock detail <tspan class="m">— chart, indicators, forecast</tspan></text>
+  <text x="426" y="532" class="t">Predictions <tspan class="m">— daily calls, track record</tspan></text>
+  <text x="426" y="560" class="t">Settings <tspan class="m">— theme, layout, account</tspan></text>
+
+  <text x="426" y="618" class="sec">SHARED STATE (src/context, src/lib)</text>
+  <text x="426" y="648" class="t">AuthContext <tspan class="m">— who is logged in, watchlist</tspan></text>
+  <text x="426" y="676" class="t">PreferencesContext <tspan class="m">— your settings</tspan></text>
+  <text x="426" y="704" class="t">theme.ts <tspan class="m">— applies colours and fonts</tspan></text>
+  <text x="426" y="732" class="t">intro.ts <tspan class="m">— plays intro once per launch</tspan></text>
+
+  <text x="426" y="790" class="sec">TALKING TO THE BACKEND</text>
+  <text x="426" y="820" class="t">api/client.ts <tspan class="m">— every request goes</tspan></text>
+  <text x="426" y="844" class="m">to /api/... with the session cookie</text>
+  <text x="426" y="868" class="m">usePolling — auto-refreshes prices</text>
+
+  <!-- ============ COLUMN 3: backend ============ -->
+  <rect x="970" y="130" width="510" height="790" rx="14" class="panel"/>
+  <text x="996" y="168" class="eye">BACKEND</text>
+  <text x="996" y="203" class="h">FastAPI server (Python)</text>
+  <text x="996" y="228" class="sub">localhost:8000 · Uvicorn · stocksight/backend/app</text>
+
+  <rect x="996" y="248" width="88" height="30" rx="15" class="chip"/><text x="1040" y="268" class="ct">FastAPI</text>
+  <rect x="1092" y="248" width="92" height="30" rx="15" class="chip"/><text x="1138" y="268" class="ct">Pydantic</text>
+  <rect x="1192" y="248" width="80" height="30" rx="15" class="chip"/><text x="1232" y="268" class="ct">pandas</text>
+  <rect x="1280" y="248" width="80" height="30" rx="15" class="chip"/><text x="1320" y="268" class="ct">NumPy</text>
+  <rect x="996" y="286" width="118" height="30" rx="15" class="chip"/><text x="1055" y="306" class="ct">scikit-learn</text>
+  <rect x="1122" y="286" width="90" height="30" rx="15" class="chip"/><text x="1167" y="306" class="ct">yfinance</text>
+  <rect x="1220" y="286" width="76" height="30" rx="15" class="chip"/><text x="1258" y="306" class="ct">SQLite</text>
+
+  <text x="996" y="362" class="sec">API ROUTES (routers)</text>
+  <text x="996" y="392" class="t">auth.py <tspan class="m">— sign up, log in, preferences</tspan></text>
+  <text x="996" y="420" class="t">market.py <tspan class="m">— quotes, charts, search,</tspan></text>
+  <text x="996" y="444" class="m">predict, watchlist, daily predictions</text>
+  <text x="996" y="472" class="t">security.py <tspan class="m">— scrypt passwords,</tspan></text>
+  <text x="996" y="496" class="m">session cookies, login rate limiting</text>
+
+  <text x="996" y="554" class="sec">SERVICES (the actual work)</text>
+  <text x="996" y="584" class="t">data_service <tspan class="m">— Yahoo downloads + cache</tspan></text>
+  <text x="996" y="612" class="t">market_service <tspan class="m">— quotes, indices, search</tspan></text>
+  <text x="996" y="640" class="t">market_hours <tspan class="m">— NYSE days and holidays</tspan></text>
+  <text x="996" y="668" class="t">features <tspan class="m">— 28 indicators (RSI, MACD...)</tspan></text>
+  <text x="996" y="696" class="t">model_service <tspan class="m">— trains and forecasts</tspan></text>
+  <text x="996" y="720" class="m">Ridge · Random Forest · Gradient Boosting · Ensemble</text>
+  <text x="996" y="748" class="t">daily_predictions <tspan class="m">— scheduler + scoring</tspan></text>
+
+  <rect x="996" y="790" width="458" height="100" rx="10" class="box"/>
+  <text x="1018" y="822" class="sec">THE FORECAST</text>
+  <text x="1018" y="850" class="m">Predicts next-day return, one day at a time, with</text>
+  <text x="1018" y="874" class="m">a 90% range. Must beat “tomorrow repeats today”.</text>
+
+  <!-- ============ COLUMN 4: data ============ -->
+  <rect x="1560" y="130" width="400" height="210" rx="14" class="panel"/>
+  <text x="1584" y="168" class="eye">EXTERNAL SOURCE</text>
+  <text x="1584" y="203" class="h">Yahoo Finance</text>
+  <text x="1584" y="236" class="m">Read through the yfinance library:</text>
+  <text x="1584" y="260" class="m">prices, 2 years of history, indices,</text>
+  <text x="1584" y="284" class="m">ticker search. Unofficial, can</text>
+  <text x="1584" y="308" class="m">rate-limit or be delayed.</text>
+
+  <rect x="1560" y="380" width="400" height="330" rx="14" class="panel"/>
+  <text x="1584" y="418" class="eye">DATABASE</text>
+  <text x="1584" y="453" class="h">SQLite · marketmag.db</text>
+  <text x="1584" y="480" class="sub">backend/data, created automatically</text>
+  <text x="1584" y="520" class="t">users <tspan class="m">— emails, hashed passwords</tspan></text>
+  <text x="1584" y="550" class="t">sessions <tspan class="m">— who is logged in</tspan></text>
+  <text x="1584" y="580" class="t">user_settings <tspan class="m">— saved look</tspan></text>
+  <text x="1584" y="610" class="t">watchlist <tspan class="m">— your tickers</tspan></text>
+  <text x="1584" y="640" class="t">daily_predictions <tspan class="m">— every</tspan></text>
+  <text x="1584" y="664" class="m">forecast and how it turned out</text>
+
+  <rect x="1560" y="750" width="400" height="170" rx="14" class="panel"/>
+  <text x="1584" y="788" class="eye">IN MEMORY</text>
+  <text x="1584" y="823" class="h">Data cache</text>
+  <text x="1584" y="856" class="m">Keeps recent Yahoo answers so the</text>
+  <text x="1584" y="880" class="m">app is fast and isn’t rate-limited</text>
+
+  <!-- ============ ARROWS between columns ============ -->
+  <line x1="322" y1="230" x2="396" y2="230" class="line" marker-end="url(#a)"/>
+  <text x="359" y="218" class="lbl">uses</text>
+
+  <line x1="892" y1="340" x2="966" y2="340" class="line" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="929" y="318" class="lbl">JSON</text>
+  <text x="929" y="370" class="lbl">/api/*</text>
+
+  <line x1="1482" y1="235" x2="1556" y2="235" class="line" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1519" y="222" class="lbl">prices</text>
+
+  <line x1="1482" y1="545" x2="1556" y2="545" class="line" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1519" y="532" class="lbl">save</text>
+  <text x="1519" y="573" class="lbl">load</text>
+
+  <line x1="1482" y1="835" x2="1556" y2="835" class="line" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1519" y="822" class="lbl">cache</text>
+
+  <!-- ============ BOTTOM LEFT: daily automation ============ -->
+  <rect x="40" y="960" width="940" height="310" rx="14" class="panel"/>
+  <text x="64" y="998" class="eye">EVERY TRADING DAY — AUTOMATIC</text>
+
+  <text x="64" y="1034" class="sec">Inside the backend (daily_predictions.py)</text>
+  <rect x="64" y="1050" width="156" height="62" rx="10" class="box"/><text x="142" y="1076" class="bt">Market closes</text><text x="142" y="1097" class="bt" fill="#B5ABA4">weekdays only</text>
+  <line x1="222" y1="1081" x2="244" y2="1081" class="line" marker-end="url(#a)"/>
+  <rect x="248" y="1050" width="156" height="62" rx="10" class="box"/><text x="326" y="1076" class="bt">Download</text><text x="326" y="1097" class="bt" fill="#B5ABA4">newest prices</text>
+  <line x1="406" y1="1081" x2="428" y2="1081" class="line" marker-end="url(#a)"/>
+  <rect x="432" y="1050" width="156" height="62" rx="10" class="box"/><text x="510" y="1076" class="bt">Retrain</text><text x="510" y="1097" class="bt" fill="#B5ABA4">Random Forest</text>
+  <line x1="590" y1="1081" x2="612" y2="1081" class="line" marker-end="url(#a)"/>
+  <rect x="616" y="1050" width="156" height="62" rx="10" class="box"/><text x="694" y="1076" class="bt">Publish</text><text x="694" y="1097" class="bt" fill="#B5ABA4">1 + 5 day, 30 stocks</text>
+  <line x1="774" y1="1081" x2="796" y2="1081" class="line" marker-end="url(#a)"/>
+  <rect x="800" y="1050" width="156" height="62" rx="10" class="box"/><text x="878" y="1076" class="bt">Score old calls</text><text x="878" y="1097" class="bt" fill="#B5ABA4">vs real closes</text>
+
+  <text x="64" y="1160" class="sec">Your accuracy log (outside the app)</text>
+  <rect x="64" y="1176" width="200" height="62" rx="10" class="box"/><text x="164" y="1202" class="bt">Task Scheduler</text><text x="164" y="1223" class="bt" fill="#B5ABA4">daily</text>
+  <line x1="266" y1="1207" x2="288" y2="1207" class="line" marker-end="url(#a)"/>
+  <rect x="292" y="1176" width="220" height="62" rx="10" class="box"/><text x="402" y="1202" class="bt">run_accuracy_fetch.bat</text><text x="402" y="1223" class="bt" fill="#B5ABA4">starts backend if needed</text>
+  <line x1="514" y1="1207" x2="536" y2="1207" class="line" marker-end="url(#a)"/>
+  <rect x="540" y="1176" width="200" height="62" rx="10" class="box"/><text x="640" y="1202" class="bt">fetch_accuracy.py</text><text x="640" y="1223" class="bt" fill="#B5ABA4">reads the API</text>
+  <line x1="742" y1="1207" x2="764" y2="1207" class="line" marker-end="url(#a)"/>
+  <rect x="768" y="1176" width="188" height="62" rx="10" class="box" stroke="#D9733A"/><text x="862" y="1202" class="bt">accuracy_log.txt</text><text x="862" y="1223" class="bt" fill="#B5ABA4">one entry per run</text>
+
+  <!-- ============ BOTTOM RIGHT: example journey ============ -->
+  <rect x="1020" y="960" width="940" height="310" rx="14" class="panel"/>
+  <text x="1044" y="998" class="eye">EXAMPLE: YOU OPEN A STOCK PAGE</text>
+
+  <circle cx="1058" cy="1036" r="14" fill="#D9733A"/><text x="1058" y="1041" class="num">1</text>
+  <text x="1084" y="1042" class="t">The stock page asks the backend for /api/history and /api/predict</text>
+  <circle cx="1058" cy="1080" r="14" fill="#D9733A"/><text x="1058" y="1085" class="num">2</text>
+  <text x="1084" y="1086" class="t">market.py checks the cache; if it’s stale, data_service downloads from Yahoo</text>
+  <circle cx="1058" cy="1124" r="14" fill="#D9733A"/><text x="1058" y="1129" class="num">3</text>
+  <text x="1084" y="1130" class="t">features.py turns two years of prices into 28 indicators</text>
+  <circle cx="1058" cy="1168" r="14" fill="#D9733A"/><text x="1058" y="1173" class="num">4</text>
+  <text x="1084" y="1174" class="t">model_service trains, tests against the baseline, forecasts day by day</text>
+  <circle cx="1058" cy="1212" r="14" fill="#D9733A"/><text x="1058" y="1217" class="num">5</text>
+  <text x="1084" y="1218" class="t">The browser draws the chart, forecast and 90% range with Recharts</text>
+</svg>

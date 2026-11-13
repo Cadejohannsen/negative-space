@@ -14,19 +14,24 @@ from pandas.tseries.holiday import (
     USPresidentsDay,
     USThanksgivingDay,
     nearest_workday,
+    sunday_to_monday,
 )
 from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
 MARKET_OPEN = time(9, 30)
 MARKET_CLOSE = time(16, 0)
+EARLY_CLOSE = time(13, 0)  # July 3, the day after Thanksgiving and Christmas Eve
+# One-off closures that no yearly rule covers (national days of mourning).
+SPECIAL_CLOSURES = frozenset({date(2018, 12, 5), date(2025, 1, 9)})
 # Yahoo's final daily bar settles a few minutes after the closing bell.
 DAILY_BAR_SETTLE = time(16, 20)
 
 
 class NYSEHolidayCalendar(AbstractHolidayCalendar):
     rules = [
-        Holiday("New Year's Day", month=1, day=1, observance=nearest_workday),
+        # NYSE moves a Sunday New Year to Monday but does not close the Friday before a Saturday one.
+        Holiday("New Year's Day", month=1, day=1, observance=sunday_to_monday),
         USMartinLutherKingJr,
         USPresidentsDay,
         GoodFriday,
@@ -50,7 +55,38 @@ def now_et() -> datetime:
 
 
 def is_trading_day(d: date) -> bool:
-    return d.weekday() < 5 and d not in _holidays(d.year)
+    return d.weekday() < 5 and d not in _holidays(d.year) and d not in SPECIAL_CLOSURES
+
+
+def is_early_close(d: date) -> bool:
+    """NYSE closes at 1:00 p.m. ET on these trading days."""
+    if not is_trading_day(d):
+        return False
+    thanksgiving = USThanksgivingDay.dates(date(d.year, 1, 1), date(d.year, 12, 31))[0].date()
+    return d == thanksgiving + timedelta(days=1) or (d.month, d.day) in ((7, 3), (12, 24))
+
+
+def session_close(d: date) -> datetime:
+    """When trading day `d` closes, as an aware ET datetime."""
+    return datetime.combine(d, EARLY_CLOSE if is_early_close(d) else MARKET_CLOSE, tzinfo=ET)
+
+
+def session_for(moment: datetime) -> date:
+    """
+    The first trading session whose forecast is made after `moment`.
+
+    Forecasts are made after the close, so anything known strictly before a
+    session's close belongs to that session; anything at or after the close
+    (or on a weekend or holiday) rolls forward to the next trading day.
+    `moment` must be timezone-aware.
+    """
+    if moment.tzinfo is None:
+        raise ValueError("moment must be timezone-aware")
+    local = moment.astimezone(ET)
+    d = local.date()
+    if is_trading_day(d) and local < session_close(d):
+        return d
+    return next_trading_days(d, 1)[0]
 
 
 def next_trading_days(after: date, count: int) -> List[date]:

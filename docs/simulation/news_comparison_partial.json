@@ -1,0 +1,211 @@
+{
+ "period": {
+  "start": "2025-11-12",
+  "end": "2026-11-12",
+  "days": 252,
+  "forecasts": 7560,
+  "second_half_from": "2026-05-15"
+ },
+ "full": {
+  "without_news": {
+   "evaluated_1d": 7530,
+   "hit_rate_1d": 50.5,
+   "always_up_1d": 50.6,
+   "evaluated_5d": 7410,
+   "hit_rate_5d": 51.6,
+   "always_up_5d": 51.7,
+   "within_band_5d": 88.9,
+   "signal_calls_5d": 1199,
+   "signal_hit_rate_5d": 43.9
+  },
+  "with_news": {
+   "evaluated_1d": 7530,
+   "hit_rate_1d": 50.6,
+   "always_up_1d": 50.6,
+   "evaluated_5d": 7410,
+   "hit_rate_5d": 51.7,
+   "always_up_5d": 51.7,
+   "within_band_5d": 89.0,
+   "signal_calls_5d": 1221,
+   "signal_hit_rate_5d": 44.1
+  }
+ },
+ "second_half": {
+  "without_news": {
+   "evaluated_1d": 3750,
+   "hit_rate_1d": 50.3,
+   "always_up_1d": 50.4,
+   "evaluated_5d": 3630,
+   "hit_rate_5d": 51.6,
+   "always_up_5d": 52.3,
+   "within_band_5d": 90.3,
+   "signal_calls_5d": 35,
+   "signal_hit_rate_5d": 48.6
+  },
+  "with_news": {
+   "evaluated_1d": 3750,
+   "hit_rate_1d": 50.6,
+   "always_up_1d": 50.4,
+   "evaluated_5d": 3630,
+   "hit_rate_5d": 51.9,
+   "always_up_5d": 52.3,
+   "within_band_5d": 90.3,
+   "signal_calls_5d": 47,
+   "signal_hit_rate_5d": 44.7
+  }
+ },
+ "agreement_1d": 96.1,
+ "prob_change_1d_mean_abs": 0.239,
+ "news_coverage": {
+  "SPY": {
+   "known": 92.5,
+   "with_articles": 92.1,
+   "avg_articles": 443.6
+  },
+  "QQQ": {
+   "known": 92.5,
+   "with_articles": 90.9,
+   "avg_articles": 43.6
+  },
+  "AAPL": {
+   "known": 92.5,
+   "with_articles": 90.1,
+   "avg_articles": 39.1
+  },
+  "MSFT": {
+   "known": 92.5,
+   "with_articles": 92.5,
+   "avg_articles": 469.0
+  },
+  "NVDA": {
+   "known": 92.5,
+   "with_articles": 92.1,
+   "avg_articles": 430.4
+  },
+  "GOOGL": {
+   "known": 92.5,
+   "with_articles": 91.7,
+   "avg_articles": 172.8
+  },
+  "AMZN": {
+   "known": 92.5,
+   "with_articles": 91.3,
+   "avg_articles": 73.9
+  },
+  "META": {
+   "known": 92.5,
+   "with_articles": 91.7,
+   "avg_articles": 88.5
+  },
+  "TSLA": {
+   "known": 92.5,
+   "with_articles": 92.1,
+   "avg_articles": 281.8
+  },
+  "AVGO": {
+   "known": 92.5,
+   "with_articles": 90.9,
+   "avg_articles": 55.6
+  },
+  "BRK-B": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "JPM": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "V": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "MA": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "UNH": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "XOM": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "JNJ": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "WMT": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "PG": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "HD": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "COST": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "NFLX": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "AMD": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "DIS": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "BAC": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "KO": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "PEP": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "CRM": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "ORCL": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  },
+  "ADBE": {
+   "known": 0.0,
+   "with_articles": 0.0,
+   "avg_articles": null
+  }
+ }
+}

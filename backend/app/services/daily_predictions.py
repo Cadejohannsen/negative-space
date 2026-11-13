@@ -18,13 +18,15 @@ import pandas as pd
 
 from app.config import DAILY_UNIVERSE, get_settings
 from app.db import get_conn
-from app.services import data_service, pooled_model
+from app.services import data_service, news_service, pooled_model
 from app.services.market_hours import drop_incomplete_bar, last_completed_session
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
 
-MODEL_NAME = pooled_model.MODEL_NAME
+# With USE_NEWS_FEATURES on, forecasts are stored under their own model name, so the
+# news version builds its own track record next to the price-only one.
+MODEL_NAME = pooled_model.MODEL_NAME_NEWS if settings.use_news_features else pooled_model.MODEL_NAME
 REPORT_PATH = Path(settings.database_path).parent / "model_report.json"
 
 _run_lock = threading.Lock()
@@ -117,13 +119,20 @@ def run_daily_predictions(force: bool = False) -> dict:
             raise RuntimeError(f"Market data missing for {', '.join(missing)}")
         scored = _score_past_predictions(frames)
 
-        bundle = pooled_model.train(frames, [t for t in DAILY_UNIVERSE if t in frames])
+        news = None
+        if settings.use_news_features:
+            fetched = news_service.update(tickers)
+            if fetched["failed"]:
+                logger.error("News missing for %s; their news inputs stay empty today", ", ".join(fetched["failed"]))
+            news = news_service.load_daily(tickers)
+
+        bundle = pooled_model.train(frames, [t for t in DAILY_UNIVERSE if t in frames], news)
         report = pooled_model.report(bundle)
         report["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         _save_report(report)
         overall_1d = bundle.horizons[1].validation
 
-        for row in pooled_model.forecast(bundle, frames, tickers):
+        for row in pooled_model.forecast(bundle, frames, tickers, news):
             if not force:
                 with get_conn() as conn:
                     exists = conn.execute(

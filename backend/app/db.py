@@ -57,6 +57,31 @@ CREATE TABLE IF NOT EXISTS daily_predictions (
     UNIQUE (ticker, as_of_date, model)
 );
 CREATE INDEX IF NOT EXISTS idx_predictions_date ON daily_predictions(as_of_date);
+
+-- News: one row per ticker per UTC day, stored only once that day has ended.
+-- articles = how many matching articles the source saw; tone = their average
+-- sentiment (NULL when there were none). A missing row means "not fetched".
+CREATE TABLE IF NOT EXISTS news_daily (
+    ticker TEXT NOT NULL,
+    day TEXT NOT NULL,
+    source TEXT NOT NULL,
+    articles INTEGER NOT NULL,
+    tone REAL,
+    fetched_at TEXT NOT NULL,
+    PRIMARY KEY (ticker, day, source)
+);
+
+-- Every fetch attempt, so failures are visible and gaps can be explained.
+CREATE TABLE IF NOT EXISTS news_fetch_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ticker TEXT NOT NULL,
+    source TEXT NOT NULL,
+    start_day TEXT NOT NULL,
+    end_day TEXT NOT NULL,
+    status TEXT NOT NULL,
+    message TEXT,
+    fetched_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
 """
 
 

@@ -36,9 +36,12 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 
+from app.services.news_features import NEWS_FEATURES, build_news_features
+
 logger = logging.getLogger(__name__)
 
 MODEL_NAME = "pooled_gbm"
+MODEL_NAME_NEWS = "pooled_gbm_news"  # same model plus the four news inputs
 MARKET_INDEX = "^GSPC"
 VOLATILITY_INDEX = "^VIX"
 MARKET_TICKERS = (MARKET_INDEX, VOLATILITY_INDEX)
@@ -124,15 +127,26 @@ FEATURES = [
 ]
 
 
-def build_panel(frames: Dict[str, pd.DataFrame], tickers: Iterable[str]) -> pd.DataFrame:
-    """Features for every (day, stock), plus the forward returns used as training targets."""
+NewsInputs = Optional[Dict[str, pd.DataFrame]]  # ticker -> stored news rows (news_service.load_daily)
+
+
+def _with_news(f: pd.DataFrame, ticker: str, news: NewsInputs) -> pd.DataFrame:
+    """Add the news inputs for one stock. A stock with no stored news gets NaN (unknown)."""
+    if news is None:
+        return f
+    return f.join(build_news_features(news.get(ticker), f.index))
+
+
+def build_panel(frames: Dict[str, pd.DataFrame], tickers: Iterable[str], news: NewsInputs = None) -> pd.DataFrame:
+    """Features for every (day, stock), plus the forward returns used as training targets.
+    With `news`, the four news inputs are added (NaN wherever news is unknown)."""
     market = market_features(frames[MARKET_INDEX], frames[VOLATILITY_INDEX])
     parts = []
     for t in tickers:
         df = frames.get(t)
         if df is None or len(df) < MIN_ROWS:
             continue
-        f = stock_features(df, market)
+        f = _with_news(stock_features(df, market), t, news)
         c = df["Close"]
         for hz in HORIZONS:
             f[f"y{hz}"] = c.shift(-hz) / c - 1  # target only, never an input
@@ -176,9 +190,10 @@ class HorizonModel:
     calibrator: LogisticRegression
     range_k: float  # half-width of the ~90% range, in units of _scale()
     validation: dict = field(default_factory=dict)
+    features: List[str] = field(default_factory=lambda: list(FEATURES))
 
     def prob_up(self, rows: pd.DataFrame) -> np.ndarray:
-        raw = self.model.predict_proba(rows[FEATURES])[:, 1]
+        raw = self.model.predict_proba(rows[self.features])[:, 1]
         return self.calibrator.predict_proba(_logit(raw))[:, 1]
 
 
@@ -189,9 +204,12 @@ class PooledBundle:
     horizons: Dict[int, HorizonModel]
     per_ticker_accuracy: Dict[str, float]  # 1-day, validation year
     per_ticker_baseline: Dict[str, float]  # "always up" over the same days
+    uses_news: bool = False
 
 
-def _train_horizon(panel: pd.DataFrame, horizon: int) -> HorizonModel:
+def _train_horizon(panel: pd.DataFrame, horizon: int, features: List[str] = FEATURES) -> HorizonModel:
+    """News inputs may be NaN (unknown); the classifier handles that, so only the
+    price inputs and the target decide which rows are usable."""
     y = f"y{horizon}"
     rows = panel.dropna(subset=FEATURES + [y])
     dates = rows.index.unique().sort_values()
@@ -203,8 +221,8 @@ def _train_horizon(panel: pd.DataFrame, horizon: int) -> HorizonModel:
     val_start = dates[-VALIDATION_DAYS]
     inner_end = dates[dates < val_start][-(horizon + 1)]
     train_in, val = rows[rows.index <= inner_end], rows[rows.index >= val_start]
-    inner = _classifier().fit(train_in[FEATURES], (train_in[y] > 0).astype(int))
-    raw_val = inner.predict_proba(val[FEATURES])[:, 1]
+    inner = _classifier().fit(train_in[features], (train_in[y] > 0).astype(int))
+    raw_val = inner.predict_proba(val[features])[:, 1]
     up_val = (val[y] > 0).astype(int).to_numpy()
     calibrator = LogisticRegression(C=1.0).fit(_logit(raw_val), up_val)
     p_val = calibrator.predict_proba(_logit(raw_val))[:, 1]
@@ -226,16 +244,18 @@ def _train_horizon(panel: pd.DataFrame, horizon: int) -> HorizonModel:
     }
 
     # 2) Final model: same settings, trained on everything whose outcome is known.
-    final = _classifier().fit(rows[FEATURES], (rows[y] > 0).astype(int))
+    final = _classifier().fit(rows[features], (rows[y] > 0).astype(int))
     logger.info("Pooled %dd model: validation accuracy %.1f%% (always-up %.1f%%), range k=%.2f",
                 horizon, validation["accuracy"], validation["always_up"], range_k)
-    return HorizonModel(horizon, final, calibrator, range_k, validation)
+    return HorizonModel(horizon, final, calibrator, range_k, validation, list(features))
 
 
-def train(frames: Dict[str, pd.DataFrame], train_tickers: Iterable[str]) -> PooledBundle:
+def train(frames: Dict[str, pd.DataFrame], train_tickers: Iterable[str], news: NewsInputs = None) -> PooledBundle:
+    """Pass `news` (from news_service.load_daily) to train with the news inputs."""
     tickers = [t for t in train_tickers if t not in MARKET_TICKERS]
-    panel = build_panel(frames, tickers)
-    horizons = {h: _train_horizon(panel, h) for h in HORIZONS}
+    panel = build_panel(frames, tickers, news)
+    features = FEATURES + NEWS_FEATURES if news is not None else FEATURES
+    horizons = {h: _train_horizon(panel, h, features) for h in HORIZONS}
     v1 = horizons[1].validation
     return PooledBundle(
         as_of=f"{panel.index.max():%Y-%m-%d}",
@@ -243,6 +263,7 @@ def train(frames: Dict[str, pd.DataFrame], train_tickers: Iterable[str]) -> Pool
         horizons=horizons,
         per_ticker_accuracy=v1["per_ticker_accuracy"],
         per_ticker_baseline=v1["per_ticker_always_up"],
+        uses_news=news is not None,
     )
 
 
@@ -255,15 +276,19 @@ def classify_signal(prob_up: float) -> str:
     return "Neutral"
 
 
-def forecast(bundle: PooledBundle, frames: Dict[str, pd.DataFrame], tickers: Iterable[str]) -> List[dict]:
-    """1- and 5-day forecasts from each stock's most recent completed day."""
+def forecast(bundle: PooledBundle, frames: Dict[str, pd.DataFrame], tickers: Iterable[str],
+             news: NewsInputs = None) -> List[dict]:
+    """1- and 5-day forecasts from each stock's most recent completed day.
+    A bundle trained with news needs the same `news` here."""
+    if bundle.uses_news and news is None:
+        raise ValueError("This model was trained with news inputs; pass news to forecast()")
     market = market_features(frames[MARKET_INDEX], frames[VOLATILITY_INDEX])
     out = []
     for t in tickers:
         df = frames.get(t)
         if df is None or len(df) < MIN_ROWS or t in MARKET_TICKERS:
             continue
-        latest = stock_features(df, market).iloc[[-1]]
+        latest = _with_news(stock_features(df, market), t, news if bundle.uses_news else None).iloc[[-1]]
         if latest[["vol20", "vol60"]].isna().any(axis=None):
             continue
         last_close = float(df["Close"].iloc[-1])
@@ -288,7 +313,7 @@ def forecast(bundle: PooledBundle, frames: Dict[str, pd.DataFrame], tickers: Ite
 def report(bundle: PooledBundle) -> dict:
     """Summary of the validation year, for the API and the accuracy log."""
     return {
-        "model": MODEL_NAME,
+        "model": MODEL_NAME_NEWS if bundle.uses_news else MODEL_NAME,
         "as_of": bundle.as_of,
         "trained_on": len(bundle.trained_on),
         "horizons": {

@@ -36,6 +36,12 @@ class Settings(BaseSettings):
     daily_training_period: str = "10y"  # history the daily model learns from
     max_watchlist_tickers_in_daily_run: int = 40
 
+    # News sentiment (off until it is shown to help; see docs/NEWS_SENTIMENT.md)
+    use_news_features: bool = False
+    news_history_start: str = "2017-01-01"  # GDELT's searchable history begins here
+    news_request_spacing: float = 6.0  # seconds between GDELT requests (their limit is 1 per 5 s)
+    news_max_retries: int = 6
+
 
 @lru_cache()
 def get_settings() -> Settings:

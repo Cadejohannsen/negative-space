@@ -7,7 +7,9 @@ from scratch with the app's own code, and store the 1- and 5-day forecasts. Each
 forecast is then scored against the closes that really followed.
 
 Usage (from stocksight/backend):
-    venv/Scripts/python.exe research/simulate_year.py <prices.pkl> <out_dir> <chunk> <n_chunks>
+    venv/Scripts/python.exe research/simulate_year.py <prices.pkl> <out_dir> <chunk> <n_chunks> [news] [first_day]
+"news" adds the four news inputs from the app database (research/fetch_news_history.py first).
+Each simulated evening only sees news from UTC days that had already ended.
 Run several chunks at once to use more CPU cores, then research/simulate_report.py.
 """
 import logging
@@ -27,9 +29,17 @@ from app.config import DAILY_UNIVERSE  # noqa: E402
 from app.services import pooled_model  # noqa: E402
 
 prices_path, out_dir, chunk, n_chunks = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+use_news = len(sys.argv) > 5 and sys.argv[5] == "news"
+first_day = pd.Timestamp(sys.argv[6]) if len(sys.argv) > 6 else None
 frames = pickle.load(open(prices_path, "rb"))
 calendar = frames["SPY"].index
 days = list(calendar[-252:])  # one trading year of simulated evenings
+if first_day is not None:
+    days = [d for d in days if d >= first_day]
+all_news = None
+if use_news:
+    from app.services import news_service  # noqa: E402
+    all_news = news_service.load_daily(DAILY_UNIVERSE)
 mine = days[chunk::n_chunks]
 
 forecasts, daily = [], []
@@ -37,8 +47,11 @@ t0 = time.time()
 for i, day in enumerate(mine):
     start = day - pd.DateOffset(years=10)
     seen = {t: f[(f.index <= day) & (f.index > start)] for t, f in frames.items()}  # nothing after `day`
-    bundle = pooled_model.train(seen, DAILY_UNIVERSE)
-    rows = pooled_model.forecast(bundle, seen, DAILY_UNIVERSE)
+    news = None
+    if use_news:  # only UTC days that ended before this evening's close
+        news = {t: n[n["day"] < day.date()] for t, n in all_news.items()}
+    bundle = pooled_model.train(seen, DAILY_UNIVERSE, news)
+    rows = pooled_model.forecast(bundle, seen, DAILY_UNIVERSE, news)
     for r in rows:
         full = frames[r["ticker"]]["Close"]
         pos = full.index.get_loc(day)

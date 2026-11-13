@@ -334,3 +334,47 @@ LAST 10 SCORED FORECASTS
   2026-11-09   COST     $1,066.18 $1,060.88  $1,066.14  RIGHT
 
 ======================================================================
+======================================================================
+  STOCKSIGHT ACCURACY SNAPSHOT — Friday, November 13 2026  13:37
+======================================================================
+
+OVERALL TRACK RECORD  (model: pooled_gbm)
+----------------------------------------
+  Next-day direction correct : 55.0%  (60 forecasts scored, always-up 71.7%)
+  5-day direction correct    : N/A  (0 forecasts scored, always-up N/A)
+  5-day close inside range   : N/A  (target ~90%)
+  Bullish/Bearish calls right: N/A  (0 calls scored, 5 days)
+  Validation year (1d)      : 50.3%  (always-up 50.6%, 2025-11-12 to 2026-11-12)
+  Validation year (5d)      : 50.9%  (always-up 51.6%, 2025-11-06 to 2026-11-06)
+
+  Earlier model random_forest (2026-10-29 to 2026-11-10):
+    next day 47.8% of 180 (always-up 57.2%), 5 days 41.7% of 120, inside range 64.2%
+
+TODAY'S PREDICTIONS  (as of 2026-11-13, 30 tickers)
+----------------------------------------
+  Bullish: 0  |  Bearish: 0  |  Neutral: 30
+
+  HIGHEST / LOWEST CHANCE UP (5 days)
+  AMD      52.8%
+  ORCL     52.5%
+  AVGO     52.5%
+  V        51.6%
+  MA       51.6%
+  JPM      51.5%
+
+LAST 10 SCORED FORECASTS
+----------------------------------------
+  Date         Ticker      Close   Pred 1d  Actual 1d  Result
+  -----------  -------   -------  --------  ---------  ------
+  2026-11-12   AAPL      $354.88   $354.82    $356.27  wrong
+  2026-11-12   ADBE      $238.54   $238.47    $243.08  wrong
+  2026-11-12   AMD       $585.30   $584.36    $534.06  RIGHT
+  2026-11-12   AMZN      $267.44   $267.35    $266.66  RIGHT
+  2026-11-12   AVGO      $364.36   $363.96    $347.01  RIGHT
+  2026-11-12   BAC        $50.51    $50.49     $51.02  wrong
+  2026-11-12   BRK-B     $589.83   $589.75    $592.94  wrong
+  2026-11-12   COST     $1,092.21 $1,091.82  $1,106.21  wrong
+  2026-11-12   CRM       $217.57   $217.44    $217.84  wrong
+  2026-11-12   DIS       $118.23   $118.22    $118.97  wrong
+
+======================================================================

@@ -1,0 +1,244 @@
+MARKETMAG - RECORD OF MY PROMPTS TO CLAUDE
+==============================================================================
+Every message I sent Claude while building MarketMag, oldest first.
+35 prompts from October 30, 2026 to November 19, 2026.
+Times are Pacific time. Wording is exactly as typed.
+
+
+FRIDAY, OCTOBER 30, 2026
+------------------------
+
+ 1. 10:34 AM
+     okay for this project I am making a AI stock predicter where users
+     can check the website and see what the AI predicts the stocks will
+     be here is my code for the project I just want this to be a full
+     thing with user AUTH and login settings customizable UI so the user
+     can deside what they want it to look like and so on...  I want all
+     the funtionality to work and I want the stock information to be up
+     to date so find some source perferably yahoo stocks that posts
+     stocks every day
+
+ 2. 11:17 AM
+     make me diagrams on how this whole project works
+
+ 3. 12:10 PM
+     make me an entire project report
+
+ 4. 12:45 PM
+     this is looking amaing can we make it so that every time we open a
+     new stock it opens a tab with the new information instead of
+     switching pages but also make this a setting in settings that the
+     user can switch between new tab and sametab different window
+
+ 5. 12:52 PM
+     put all the code into a text document that I can put in my claude
+     pro on a webbrowser and ask it to make a document based off the code
+
+ 6. 1:29 PM
+     have something download my accuacy data every day onto a text file
+
+FRIDAY, NOVEMBER 6, 2026
+------------------------
+
+ 7. 9:10 AM
+     okay I want to make a rolling animations that the user can scrol and
+     it goes into the animation and as the using scrolls i want
+     information aboout my application to appear this will be the first
+     thing the user sees when they open the application then when they
+     scroll through the whole thing it takes you to the login page also
+     add a skip button at the bottom for the user to skip the animation
+     so they dont have to sit through it every single time
+
+     once that is done make a document on how you coded this and how it
+     works and make it so I can understand it well
+
+ 8. 9:33 AM
+     how come ive only seen the animation you just made once and then
+     when i restart the app or log out the annimation does not come up
+
+ 9. 9:35 AM
+     do option 2
+
+10. 9:38 AM
+     can you make it so the text on the animation stays a little longer
+     when im scrolling i dont have time to read it because once it gets
+     to its desired location it starts to fade and present the next one
+
+11. 9:40 AM
+     perfect
+
+12. 9:41 AM
+     show me the code for the scroll intro
+
+13. 10:17 AM
+     now i want to make a short 10 minute MVP presentation on this
+     project which is a slide show can you do that or do i have to copy
+     the code into another claude page?
+
+14. 10:35 AM
+     i made my project run everyday and dum the data onto a notes app
+     where can i find this i cant seem to find it right now
+
+15. 10:36 AM
+     can you show me the text file its in and also populate data in there
+     so it looks like it has ran since the first entry
+
+16. 10:39 AM
+     lets do 2 and fill the text doc with information from the missed
+     days if possible
+
+17. 10:43 AM
+     can you make me a image of how my entire project works from tech
+     stack to application interaction
+
+18. 10:46 AM
+     make me a quick text that should take about 1 min 30 seconds on me
+     reading how this works
+
+19. 10:49 AM
+     on the main opening screen animation can you make it so when the
+     user clicks the screen it plays the animations and scrolls through
+     the web page
+
+20. 10:58 AM
+     what data base am i useing to store the yahoo finance data
+
+21. 12:02 PM
+     can you combine the login lage and the animation page and just put
+     the login part on the right side of the screen adjacent to the text
+     so the user can just enter their stuff while the animation is
+     playing and go ahead and make it so the animation starts when the
+     application is open to the user.
+
+22. 12:06 PM   (attached a screenshot)
+     it borke the app can you fix it or revert it
+
+TUESDAY, NOVEMBER 10, 2026
+--------------------------
+
+23. 7:55 PM
+     run the backend
+
+24. 8:00 PM
+     whats the accuracy of the prediction model right now
+
+25. 8:02 PM
+     how can i increse the accuracy
+
+26. 8:10 PM
+     I want you to make the accuracy of my project higher do what you
+     think is best and see what other projects have done to increase
+     their score
+
+27. 8:39 PM
+     how do i make it so everyday the model gets better and better
+
+28. 8:42 PM
+     connect this to my github
+
+29. 9:04 PM
+     save everything
+
+FRIDAY, NOVEMBER 13, 2026
+-------------------------
+
+30. 10:10 AM
+     I wnat you to run a simulation of this project and run it for one
+     year of run time but get it done in the next hour I want to see how
+     the model will grow in the simulation and proceede
+
+31. 11:16 AM   (pasted from another document)
+     I want to add news sentiment to MarketMag's predictions and find out
+     whether it actually improves them. Before writing any code, explore
+     the repo and show me a short plan: which files you'll change, which
+     news source you recommend, and how far back its history goes. Wait
+     for my OK before building.
+
+     Context: MarketMag is a FastAPI + scikit-learn app. It builds 28
+     price/volume features per stock from Yahoo Finance data and uses a
+     pooled model across 30 stocks. A daily job publishes forecasts and
+     scores old ones, and there's a year-long walk-forward simulation
+     that retrains each day using only past data.
+
+     What to build:
+
+     1. News fetcher
+        - Use a news API with a free tier that gives dated headlines
+          per ticker. Compare options such as Finnhub, Alpha Vantage
+          news and GDELT, mainly on how far back their history goes.
+        - Read the API key from an environment variable, never hard-
+          coded.
+        - Cache articles in the existing SQLite database (ticker,
+          headline, source, published_at in UTC) so nothing is fetched
+          twice.
+        - Handle rate limits and failures loudly: log the error and
+          leave the day's news features empty. Never invent values.
+
+     2. Sentiment scoring
+        - Start with VADER (fast, no GPU). Structure the code so
+          FinBERT can be swapped in later.
+        - Store a score per article.
+
+     3. Features (added beside the existing 28)
+        - news_sent_1d: average sentiment of articles for that trading
+          day
+        - news_sent_3d: average over the last 3 trading days
+        - news_count_1d: number of articles
+        - news_missing: 1 if there were no articles, so the model can
+          tell "no news" from "neutral news"
+
+     4. NO LOOK-AHEAD LEAKAGE (most important)
+        - Assign each article to the first trading session whose
+          forecast is made AFTER the article was published. An article
+          published after the 4:00 p.m. ET close belongs to the next
+          trading day's features.
+        - Use the existing market calendar, so weekends and holidays
+          roll forward.
+        - Write unit tests for this alignment: an article at 3:59 p.m.
+          vs 4:01 p.m. ET, a Friday-evening article and a holiday.
+
+     5. On/off switch
+        - Add a setting (e.g. USE_NEWS_FEATURES) so the model can run
+          with or without news. The current behavior must stay the
+          default until the results are in.
+
+     6. Prove it
+        - Rerun the year simulation twice over the same period: once
+          without news and once with it.
+        - If news history doesn't cover the full period, run both
+          versions only over the period it does cover, and tell me the
+          dates.
+        - Report for both: 1-day and 5-day hit rate, the always-up
+          baseline, price-range coverage vs the 90% target, and the
+          Bullish-call hit rate.
+        - Tell me plainly whether news beat always-up. If it didn't,
+          say so. Don't tune the model to make the numbers look
+          better.
+
+     7. Keep everything working
+        - Run the existing test suite and make sure it all passes.
+        - Update the daily job so it fetches news before forecasting
+          when the switch is on.
+
+     When you're done, summarize what changed, the before/after numbers,
+     and any limits you hit, such as missing history or API limits.
+
+32. 11:22 AM
+     I want you to do all of it I dont want any input in this
+
+33. 1:46 PM
+     cna u make this on a note pad for me
+
+34. 1:47 PM
+     save everything
+
+THURSDAY, NOVEMBER 19, 2026
+---------------------------
+
+35. 10:27 AM
+     i want you to make a notes page as a record of all the prompts ive
+     given you and make sure you date each one
+
+
+==============================================================================
+Last updated November 19, 2026.

@@ -1,7 +1,7 @@
 MARKETMAG - RECORD OF MY PROMPTS TO CLAUDE
 ==============================================================================
 Every message I sent Claude while building MarketMag, oldest first.
-35 prompts from October 30, 2026 to November 19, 2026.
+36 prompts from October 30, 2026 to November 19, 2026.
 Times are Pacific time. Wording is exactly as typed.
 
 
@@ -238,6 +238,10 @@ THURSDAY, NOVEMBER 19, 2026
 35. 10:27 AM
      i want you to make a notes page as a record of all the prompts ive
      given you and make sure you date each one
+
+36. 10:41 AM
+     okay now every prompt i give you i want you to save it to that notes
+     pad
 
 
 ==============================================================================

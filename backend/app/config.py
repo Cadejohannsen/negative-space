@@ -67,6 +67,7 @@ DAILY_UNIVERSE = [
     "SPY", "QQQ", "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AVGO",
     "BRK-B", "JPM", "V", "MA", "UNH", "XOM", "JNJ", "WMT", "PG", "HD",
     "COST", "NFLX", "AMD", "DIS", "BAC", "KO", "PEP", "CRM", "ORCL", "ADBE",
+    "BA",
 ]
 
 # Indices shown in the market overview strip.

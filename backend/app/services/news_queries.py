@@ -37,6 +37,7 @@ NEWS_QUERIES = {
     "CRM": '(Salesforce)',
     "ORCL": '("Oracle Corp" OR "Oracle shares" OR "Oracle stock" OR ORCL)',
     "ADBE": '(Adobe)',
+    "BA": '(Boeing)',
 }
 
 GDELT_FILTERS = "sourcelang:english"

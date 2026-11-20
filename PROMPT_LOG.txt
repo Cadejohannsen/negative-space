@@ -1,7 +1,7 @@
 MARKETMAG - RECORD OF MY PROMPTS TO CLAUDE
 ==============================================================================
 Every message I sent Claude while building MarketMag, oldest first.
-36 prompts from October 30, 2026 to November 19, 2026.
+37 prompts from October 30, 2026 to November 20, 2026.
 Times are Pacific time. Wording is exactly as typed.
 
 
@@ -244,5 +244,12 @@ THURSDAY, NOVEMBER 19, 2026
      pad
 
 
+FRIDAY, NOVEMBER 20, 2026
+-------------------------
+
+37. 12:52 PM
+     can you add boeing stock on the project
+
+
 ==============================================================================
-Last updated November 19, 2026.
+Last updated November 20, 2026.

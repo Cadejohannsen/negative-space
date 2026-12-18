@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let AI Write Your Prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #161a24; --navy-2: #222838; --navy-3: #2c3346;
+    --cream: #f4f1ea; --cream-2: #ffffff; --line: #e2ddd2;
+    --orange: #ff7a3d; --orange-soft: #ffe3d4;
+    --ink: #161a24; --ink-dim: #5b6070; --on-dark: #eef0f6; --on-dark-dim: #9aa1b5;
+    --sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0c0e14; overflow: hidden; font-family: var(--sans); }
+
+  /* 1920x1080 stage, scaled to fit the window */
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .slide { position: absolute; inset: 0; padding: 110px 130px; display: none; flex-direction: column; overflow: hidden; }
+  .slide.on { display: flex; }
+  .dark { background: var(--navy); color: var(--on-dark); }
+  .light { background: var(--cream); color: var(--ink); }
+  .hot { background: var(--orange); color: var(--navy); }
+
+  .eyebrow { font: 500 22px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 26px; }
+  .hot .eyebrow { color: var(--navy); }
+  h1 { font-size: 132px; line-height: .98; margin: 0 0 40px; font-weight: 700; letter-spacing: -.02em; }
+  h2 { font-size: 70px; line-height: 1.05; margin: 0 0 44px; font-weight: 600; letter-spacing: -.01em; }
+  p { margin: 0; }
+  .lead { font-size: 36px; line-height: 1.4; max-width: 1350px; }
+  .dark .lead, .dark .dim { color: var(--on-dark-dim); }
+  .light .dim { color: var(--ink-dim); }
+  .dim { font-size: 28px; line-height: 1.45; }
+  .small { font-size: 24px; line-height: 1.45; }
+  .grow { flex: 1; }
+  .row { display: flex; gap: 40px; }
+  .col { display: flex; flex-direction: column; }
+  .center { align-items: center; }
+
+  .label { font: 500 20px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+  .tag { display: inline-block; font: 700 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 9px 14px; border-radius: 6px; }
+  .tag.a { background: var(--on-dark); color: var(--navy); }
+  .light .tag.a { background: #d9d5cb; }
+  .tag.b { background: var(--orange); color: var(--navy); }
+
+  .code { background: var(--navy); color: var(--on-dark); border-radius: 14px; padding: 36px 40px; font: 400 26px/1.55 var(--mono); white-space: pre-wrap; }
+  .dark .code { background: var(--navy-2); }
+  .code .k { color: var(--orange); }
+  .code .lbl { font-size: 19px; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); display: block; margin-bottom: 18px; }
+
+  .card { background: var(--cream-2); border: 1px solid var(--line); border-radius: 14px; padding: 34px 36px; flex: 1; }
+  .dark .card { background: var(--navy-2); border-color: var(--navy-3); }
+  .card h3 { margin: 0 0 14px; font-size: 34px; font-weight: 600; }
+  .card .num { font: 500 22px/1 var(--mono); color: var(--orange); margin-bottom: 18px; }
+
+  .mine { display: inline-flex; gap: 12px; align-items: center; background: var(--orange-soft); color: #9a3a0e; font: 700 20px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 12px 18px; border-radius: 8px; margin-top: 34px; align-self: flex-start; }
+  .mine b { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 24px; color: var(--ink); }
+
+  .shot { border-radius: 12px; overflow: hidden; border: 2px solid var(--navy-3); background: #000; }
+  .shot img { display: block; width: 100%; }
+  .fill { border: 2px dashed var(--orange); color: var(--orange); border-radius: 6px; padding: 0 10px; font-weight: 600; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 28px; }
+  th { text-align: left; font: 500 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-dim); padding: 0 20px 18px; border-bottom: 2px solid var(--ink); }
+  td { padding: 17px 20px; border-bottom: 1px solid var(--line); }
+  .dark th { color: var(--on-dark-dim); border-color: var(--on-dark-dim); }
+  .dark td { border-color: var(--navy-3); }
+  td.y { color: #1f9d55; font-weight: 700; } td.n { color: #b3b0a8; }
+  .dark td.y { color: #5dff9e; } .dark td.n { color: #59607a; }
+
+  .flow { display: flex; gap: 18px; align-items: stretch; }
+  .flow .card { padding: 28px; }
+  .flow .arrow { align-self: center; color: var(--orange); font-size: 40px; }
+  .who { font: 500 18px/1 var(--mono); letter-spacing: .12em; color: var(--orange); margin-bottom: 16px; }
+
+  .big-num { font-size: 120px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+  .btn { display: inline-block; font: 600 34px/1 var(--sans); padding: 26px 40px; border-radius: 12px; text-decoration: none; }
+  .btn.a { background: var(--on-dark); color: var(--navy); }
+  .btn.b { background: var(--orange); color: var(--navy); }
+
+  .foot { position: absolute; left: 130px; right: 130px; bottom: 50px; display: flex; justify-content: space-between; font: 400 18px/1 var(--mono); letter-spacing: .08em; opacity: .45; }
+  aside.notes { display: none; }
+
+  /* presenter notes overlay (press N) */
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(12,14,20,.95); color: #eef0f6; font: 18px/1.5 var(--sans); padding: 18px 28px; display: none; max-height: 40vh; overflow: auto; border-top: 2px solid var(--orange); }
+  #notes.on { display: block; }
+  #hud { position: fixed; right: 14px; bottom: 10px; color: #777; font: 12px var(--mono); }
+
+  /* edit mode (press E) */
+  #editbar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); display: none; gap: 10px; align-items: center; background: #0c0e14; color: #eef0f6; border: 2px solid var(--orange); border-radius: 10px; padding: 8px 10px 8px 16px; font: 14px var(--sans); white-space: nowrap; z-index: 10; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  body.editing #editbar { display: flex; }
+  #editbar button { font: 600 14px var(--sans); border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; background: #2c3346; color: #eef0f6; }
+  #editbar button.primary { background: var(--orange); color: #161a24; }
+  #editbar .status { color: #9aa1b5; min-width: 110px; }
+  body.editing [contenteditable="true"]:hover { outline: 2px dashed rgba(255,122,61,.6); outline-offset: 4px; }
+  body.editing [contenteditable="true"]:focus { outline: 3px solid var(--orange); outline-offset: 4px; }
+  body.editing #notes { display: block; }
+  #notes[contenteditable="true"]:focus { outline: none; }
+
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: none; }
+    #stage { position: static; transform: none !important; width: auto; height: auto; }
+    .slide { position: relative; display: flex !important; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
+    #notes, #hud, #editbar { display: none !important; }
+    [contenteditable] { outline: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide dark">
+  <div class="eyebrow">Vibe coding, the right way</div>
+  <h1>Let AI write<br>your prompts</h1>
+  <p class="lead">I built the same game twice to find out if it actually matters.</p>
+  <div class="grow"></div>
+  <div class="row" style="align-items:flex-end; justify-content:space-between">
+    <p class="dim" style="font-size:30px; color:var(--on-dark)">Cade Johannsen</p>
+    <div class="row" style="gap:24px; width:880px">
+      <div class="col" style="flex:1"><span class="tag a" style="align-self:flex-start; margin-bottom:12px">A · my prompt</span><div class="shot"><img src="img/a-title.png" alt="Shard Drift title screen"></div></div>
+      <div class="col" style="flex:1"><span class="tag b" style="align-self:flex-start; margin-bottom:12px">B · AI's prompt</span><div class="shot"><img src="img/b-title.png" alt="Voidshard main menu"></div></div>
+    </div>
+  </div>
+  <aside class="notes">Intro. "I made two Asteroids games. Same idea, same tool. The only difference was who wrote the prompt. By the end you'll see why they came out so different, and you'll leave with one prompt you can use tomorrow."</aside>
+</section>
+
+<!-- 2 WHAT IS VIBE CODING -->
+<section class="slide light">
+  <div class="eyebrow">01 · The basics</div>
+  <h2>Describe it. The AI builds it.</h2>
+  <p class="lead dim" style="margin-bottom:60px">Andrej Karpathy named it "vibe coding" in February 2025. You say what you want in plain words, the AI writes the code, and you steer by trying it.</p>
+  <div class="row">
+    <div class="card"><div class="num">1 · Prompt</div><h3>Say what you want</h3><p class="dim">Plain words.</p></div>
+    <div class="card"><div class="num">2 · Generate</div><h3>AI writes it</h3><p class="dim">Code shows up in seconds.</p></div>
+    <div class="card"><div class="num">3 · Review</div><h3>Run it</h3><p class="dim">Click around. Does it work?</p></div>
+    <div class="card"><div class="num">4 · Refine</div><h3>Ask for changes</h3><p class="dim">Then go around again.</p></div>
+  </div>
+  <aside class="notes">Quick definition. Step 1 is where most people go wrong, and it's what the rest of this talk is about.</aside>
+</section>
+
+<!-- 3 PROMPT IS THE BOTTLENECK -->
+<section class="slide light">
+  <div class="eyebrow">01 · The basics</div>
+  <h2>The prompt is the bottleneck</h2>
+  <div class="row grow">
+    <div class="col" style="flex:1">
+      <span class="tag a" style="align-self:flex-start; margin-bottom:20px">Vague · the prompt I actually typed</span>
+      <div class="code">Create me a retro game called asteroids I want it to be just like the old game where you can fly around shoot rocks and get a highscore</div>
+      <p class="dim" style="margin-top:28px">The AI has to guess everything else: the look, the enemies, the controls, the scoring, what "done" means.</p>
+    </div>
+    <div class="col" style="flex:1">
+      <span class="tag b" style="align-self:flex-start; margin-bottom:20px">Specific · part of the AI's version</span>
+      <div class="code"><span class="k">ROCKS</span>   large → medium → small
+         20 / 50 / 100 points
+<span class="k">SHIP</span>    rotate, thrust, fire, hyperspace
+<span class="k">SAUCERS</span> two sizes, small one aims
+<span class="k">SOUND</span>   Web Audio, no files
+<span class="k">FLOW</span>    title → play → pause → game over
+<span class="k">DONE</span>    you can play it start to finish</div>
+      <p class="dim" style="margin-top:28px">Now the AI builds what you meant, and you can check it.</p>
+    </div>
+  </div>
+  <aside class="notes">Left is literally what I typed for game A. Right is a slice of the spec the AI wrote for game B. Ask the room: which one would you rather hand to a developer?</aside>
+</section>
+
+<!-- 4 BIG IDEA -->
+<section class="slide hot" style="justify-content:center">
+  <div class="eyebrow">02 · The big idea</div>
+  <h1 style="font-size:120px">Your best prompt writer<br>is the AI itself.</h1>
+  <p class="lead" style="font-size:40px">Before you ask the AI to build, ask it to help you write the build prompt.</p>
+  <aside class="notes">This is the one thing to remember. It's called meta-prompting.</aside>
+</section>
+
+<!-- 5 LOOP -->
+<section class="slide dark">
+  <div class="eyebrow">02 · The big idea</div>
+  <h2>The loop</h2>
+  <div class="flow" style="margin-top:30px">
+    <div class="card"><div class="who">YOU</div><h3>Idea</h3><p class="dim small">One rough sentence.</p></div><div class="arrow">→</div>
+    <div class="card"><div class="who">AI</div><h3>Interview</h3><p class="dim small">Asks what you didn't think of.</p></div><div class="arrow">→</div>
+    <div class="card"><div class="who">AI</div><h3>Prompt</h3><p class="dim small">Turns answers into a spec.</p></div><div class="arrow">→</div>
+    <div class="card"><div class="who">YOU</div><h3>Review</h3><p class="dim small">Fix what it got wrong.</p></div><div class="arrow">→</div>
+    <div class="card"><div class="who">CODING AI</div><h3>Build</h3><p class="dim small">One step at a time.</p></div>
+  </div>
+  <div class="grow"></div>
+  <p class="lead" style="color:var(--on-dark)">A few minutes of setup saves an hour of "no, not like that."</p>
+  <aside class="notes">Point out you're still in the loop twice: at the start and at review. The AI does the typing, you make the calls.</aside>
+</section>
+
+<!-- 6 T1 -->
+<section class="slide light">
+  <div class="eyebrow">Technique 1 of 6</div>
+  <h2>Have the AI interview you</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.8">
+      <p class="dim">Don't start with a prompt. Start with your rough idea and let the AI ask the questions.</p>
+      <div class="label" style="margin-top:50px">Use it when</div>
+      <p class="dim">You have an idea but no plan.</p>
+    </div>
+    <div class="code" style="flex:1.2; align-self:flex-start"><span class="lbl">Prompt · copy &amp; paste</span>I want to build <span class="k">[your idea]</span>.
+Before writing any code, interview me.
+Ask one question at a time, up to 10,
+about users, features, data, design,
+and what "done" looks like.
+When you have enough, say READY and
+summarize what you learned.</div>
+  </div>
+  <aside class="notes">Good for when you don't know what you want yet.</aside>
+</section>
+
+<!-- 7 T2 -->
+<section class="slide light">
+  <div class="eyebrow">Technique 2 of 6</div>
+  <h2>Turn the answers into a build prompt</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.8">
+      <p class="dim">Ask for the prompt itself, in a fixed structure any coding tool can follow.</p>
+      <div class="label" style="margin-top:50px">Use it when</div>
+      <p class="dim">You know what you want and are ready to build.</p>
+      <div class="mine">I used this <b>for game B</b></div>
+    </div>
+    <div class="code" style="flex:1.2; align-self:flex-start"><span class="lbl">Prompt · copy &amp; paste</span>Using everything above, write a prompt
+for an AI coding agent. Use these sections:
+<span class="k">GOAL</span>         what it does, one paragraph
+<span class="k">STACK</span>        languages, frameworks
+<span class="k">FEATURES</span>     smallest useful version first
+<span class="k">CONSTRAINTS</span>  what not to do
+<span class="k">EXAMPLES</span>     sample screens or inputs
+<span class="k">DONE WHEN</span>    checks that prove it works</div>
+  </div>
+  <aside class="notes">This is the step I used for game B. One sentence in, nine-section spec out.</aside>
+</section>
+
+<!-- 8 T3 -->
+<section class="slide light">
+  <div class="eyebrow">Technique 3 of 6</div>
+  <h2>Have the AI critique the prompt</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.8">
+      <p class="dim">A second pass finds the gaps before the code does.</p>
+      <div class="label" style="margin-top:50px">Tip</div>
+      <p class="dim">Do it in a fresh chat, so the reviewer sees only the prompt, just like the coding tool will.</p>
+    </div>
+    <div class="code" style="flex:1.2; align-self:flex-start"><span class="lbl">Prompt · copy &amp; paste</span>Here is a prompt for a coding agent:
+"""
+<span class="k">[paste your prompt]</span>
+"""
+Review it like a senior engineer.
+1. List anything vague or missing.
+2. Ask me what only I can answer.
+3. Rewrite it with the gaps filled.</div>
+  </div>
+  <aside class="notes">Fresh chat matters: the reviewer shouldn't know what you meant, only what you wrote.</aside>
+</section>
+
+<!-- 9 T4 -->
+<section class="slide light">
+  <div class="eyebrow">Technique 4 of 6</div>
+  <h2>Split the work into small prompts</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.8">
+      <p class="dim">Big prompts make big messes. Build in steps you can test one at a time.</p>
+      <div class="label" style="margin-top:50px">Use it when</div>
+      <p class="dim">The project has a lot of features, or the AI keeps breaking what already worked.</p>
+      <div class="mine">I used this <b>2 prompts for game B</b></div>
+    </div>
+    <div class="code" style="flex:1.2; align-self:flex-start"><span class="lbl">Prompt · copy &amp; paste</span>Break this project into 6–10 steps.
+Each step must leave the app runnable.
+For each step write:
+- a one-line title
+- the exact prompt for the coding agent
+- how I can check that it worked
+Start with the simplest version that
+runs end to end.</div>
+  </div>
+  <aside class="notes">For game B I just said "cut this prompt in half" and got two. Core game first, then enemies and sound.</aside>
+</section>
+
+<!-- 10 T5 -->
+<section class="slide light">
+  <div class="eyebrow">Technique 5 of 6</div>
+  <h2>Let the AI write your bug reports</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.8">
+      <p class="dim">Stuck in a loop? Stop typing "still broken." Give it facts.</p>
+      <div class="label" style="margin-top:50px">Use it when</div>
+      <p class="dim">The same bug survives two or three fixes.</p>
+    </div>
+    <div class="code" style="flex:1.2; align-self:flex-start"><span class="lbl">Prompt · copy &amp; paste</span>The app has a bug.
+Expected: <span class="k">[what should happen]</span>
+Actual:   <span class="k">[what happens]</span>
+Error:    <span class="k">[paste console output]</span>
+Write a debugging prompt for the coding
+agent. Have it explain the likely cause
+before changing code, and change only
+what the fix needs.</div>
+  </div>
+  <aside class="notes">"Still broken" gives the AI nothing to work with. Expected vs actual does.</aside>
+</section>
+
+<!-- 11 T6 -->
+<section class="slide light">
+  <div class="eyebrow">Technique 6 of 6</div>
+  <h2>Save what works in a rules file</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.8">
+      <p class="dim">Have the AI write down what worked so your coding tool reads it every session.</p>
+      <div class="label" style="margin-top:50px">Where it goes</div>
+      <p class="dim">CLAUDE.md, AGENTS.md, or your tool's rules setting.</p>
+      <div class="mine">I used this <b>52-line CLAUDE.md</b></div>
+    </div>
+    <div class="code" style="flex:1.2; align-self:flex-start"><span class="lbl">Prompt · copy &amp; paste</span>Look back at this project's prompts
+and fixes. Write a rules file for my
+coding agent:
+- the stack and folder layout
+- patterns to follow, with an example
+- mistakes that must not repeat
+- how to run and test the app
+Keep it under 60 lines.</div>
+  </div>
+  <aside class="notes">Next time you open the project, the AI already knows the rules.</aside>
+</section>
+
+<!-- 12 SUMMARY -->
+<section class="slide light">
+  <div class="eyebrow">03 · Putting it together</div>
+  <h2>Which one when</h2>
+  <table>
+    <tr><th>If you have…</th><th>Use</th><th>Ask the AI to…</th></tr>
+    <tr><td>A fuzzy idea</td><td><b>1 · Interview</b></td><td>Ask me questions first</td></tr>
+    <tr><td>A clear idea</td><td><b>2 · Build prompt</b></td><td>Write the prompt in six sections</td></tr>
+    <tr><td>A draft prompt</td><td><b>3 · Critique</b></td><td>Find the gaps, then rewrite it</td></tr>
+    <tr><td>A big project</td><td><b>4 · Small steps</b></td><td>Split it into testable steps</td></tr>
+    <tr><td>A bug that won't die</td><td><b>5 · Bug report</b></td><td>Write a precise debugging prompt</td></tr>
+    <tr><td>A project that's working</td><td><b>6 · Rules file</b></td><td>Save what worked for next time</td></tr>
+  </table>
+  <aside class="notes">This is the cheat sheet slide. People will want a photo of it.</aside>
+</section>
+
+<!-- 13 YOU OWN IT -->
+<section class="slide dark">
+  <div class="eyebrow">03 · Putting it together</div>
+  <h2>You still own the result</h2>
+  <div class="row" style="margin-bottom:40px">
+    <div class="card"><div class="num">01</div><h3>Read the AI's prompt</h3><p class="dim">It adds things you never asked for. Cut them before they become code.</p></div>
+    <div class="card"><div class="num">02</div><h3>Test it yourself</h3><p class="dim">Looking right on screen isn't the same as working.</p></div>
+  </div>
+  <div class="row">
+    <div class="card"><div class="num">03</div><h3>Keep secrets out</h3><p class="dim">Never paste API keys or passwords into a prompt.</p></div>
+    <div class="card"><div class="num">04</div><h3>Know when to stop</h3><p class="dim">Vibe code to try ideas. Review anything you plan to keep.</p></div>
+  </div>
+  <aside class="notes">The AI is fast, not responsible. That part is still on you. Game B is a good example of 01, coming up.</aside>
+</section>
+
+<!-- 14 SECTION: MY TEST -->
+<section class="slide dark" style="justify-content:center">
+  <div class="eyebrow">04 · My test</div>
+  <h1>One game,<br>built two ways</h1>
+  <p class="lead">I built Asteroids twice with Claude. Once from a prompt I wrote myself, once from a prompt the AI wrote for me. Same tool, fresh chat each time.</p>
+  <div class="row" style="gap:16px; margin-top:44px"><span class="tag a">A · my prompt</span><span class="tag b">B · AI's prompt</span></div>
+  <aside class="notes">Now the fun part. Everything I just told you, tested on something real.</aside>
+</section>
+
+<!-- 15 METHOD A -->
+<section class="slide light">
+  <div class="eyebrow">Game A · my prompt</div>
+  <h2>I wrote the prompt myself</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.7">
+      <p class="dim">From memory, in my own words. The way most people start.</p>
+      <div class="label" style="margin-top:50px">Time to write</div>
+      <div class="big-num">~30 sec</div>
+      <div class="label" style="margin-top:44px">Prompts used</div>
+      <div class="big-num">1</div>
+    </div>
+    <div class="code" style="flex:1.3; align-self:flex-start; font-size:34px"><span class="lbl">The whole prompt</span>Create me a retro game called asteroids I want it to be just like the old game where you can fly around shoot rocks and get a highscore</div>
+  </div>
+  <aside class="notes">Typos and all, this is exactly what I typed. No details about controls, enemies, sound, nothing.</aside>
+</section>
+
+<!-- 16 METHOD B STEP 1 -->
+<section class="slide light">
+  <div class="eyebrow">Game B · step 1</div>
+  <h2>I asked the AI to write the prompt</h2>
+  <div class="row grow">
+    <div class="col" style="flex:1">
+      <span class="tag a" style="align-self:flex-start; margin-bottom:20px">What I typed</span>
+      <div class="code">Write me a prompt to give to an AI to generate the game from the 80s Asteroids.</div>
+      <p class="dim" style="margin-top:24px">Still one sentence.</p>
+    </div>
+    <div class="col" style="flex:1">
+      <span class="tag b" style="align-self:flex-start; margin-bottom:20px">What came back · 9 sections</span>
+      <div class="code" style="font-size:24px"><span class="k">+</span> VISUAL STYLE   glowing vector lines
+<span class="k">+</span> PLAYER SHIP    thrust, fire, hyperspace
+<span class="k">+</span> ROCKS          large → medium → small
+<span class="k">+</span> SAUCERS        two sizes
+<span class="k">+</span> SCREEN WRAP    every object
+<span class="k">+</span> SCORING/LIVES  exact points
+<span class="k">+</span> SOUND          Web Audio, no files
+<span class="k">+</span> GAME FLOW      title, pause, game over
+<span class="k">+</span> TECHNICAL      delta-time, collisions</div>
+      <p class="dim" style="margin-top:24px">It even gave the game its own name, so it isn't a copy.</p>
+    </div>
+  </div>
+  <aside class="notes">Same amount of effort from me. One sentence. But this time the AI did the thinking up front, and I could read and change the plan before any code existed.</aside>
+</section>
+
+<!-- 17 METHOD B STEP 2 -->
+<section class="slide light">
+  <div class="eyebrow">Game B · step 2</div>
+  <h2>I split it into two prompts</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.8">
+      <p class="dim">One giant prompt is hard to check. I asked the AI to "cut this prompt in half" so I could test each half.</p>
+      <div class="label" style="margin-top:44px">It added on its own</div>
+      <p class="dim">"Return the full file, not snippets." And: start sound on the first key press, because browsers block audio until then.</p>
+    </div>
+    <div class="col" style="flex:1.2; gap:24px">
+      <div class="code"><span class="lbl">Prompt 1 · core game</span>Ship, rocks, screen wrap, scoring, lives,
+title / pause / game over.
+<span class="k">→ Check: is it playable?</span></div>
+      <div class="code"><span class="lbl">Prompt 2 · enemies, sound, polish</span>Saucers, explosions, extra lives, saved
+high score, sound.
+<span class="k">"Add these without breaking anything
+that already works."</span></div>
+    </div>
+  </div>
+  <aside class="notes">That audio tip is something I never would have known to ask for. That's the value right there.</aside>
+</section>
+
+<!-- 18 METHOD B STEP 3 -->
+<section class="slide light">
+  <div class="eyebrow">Game B · step 3</div>
+  <h2>I turned it into a rules file</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.8">
+      <p class="dim">The AI wrote a 52-line CLAUDE.md that my coding tool reads at the start of every session.</p>
+      <div class="label" style="margin-top:44px">Honest note</div>
+      <p class="dim">I made it before building, so its "mistakes" list was a guess. It's more useful if you redo it after.</p>
+    </div>
+    <div class="code" style="flex:1.2; align-self:flex-start; font-size:24px"><span class="lbl">CLAUDE.md · excerpt</span><span class="k">## Patterns to follow</span>
+- Tuning constants at the top, with units
+- One wrap helper for every moving object
+<span class="k">## Mistakes that must not repeat</span>
+- Rocks spawning on top of the player
+- Arrow keys or Space scrolling the page
+- Returning only the changed snippet
+<span class="k">## How to test</span>
+- Title → play → pause → game over → restart</div>
+  </div>
+  <aside class="notes">Be upfront about the mistake here: I wrote the rules file too early. That honesty helps.</aside>
+</section>
+
+<!-- 19 THE TWO GAMES -->
+<section class="slide dark">
+  <div class="eyebrow">04 · My test</div>
+  <h2>The two games</h2>
+  <div class="row grow">
+    <div class="col" style="flex:1">
+      <div class="row" style="gap:12px; align-items:center; margin-bottom:18px"><span class="tag a">A · my prompt</span><span class="dim small" style="color:var(--on-dark)">"Shard Drift"</span></div>
+      <div class="shot"><img src="img/a-play.png" alt="Shard Drift gameplay"></div>
+      <p class="dim small" style="margin-top:20px">Playable right away. Neon rocks, enemy drones, sound, phone controls. But the AI picked all of that, not me.</p>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="row" style="gap:12px; align-items:center; margin-bottom:18px"><span class="tag b">B · AI's prompt</span><span class="dim small" style="color:var(--on-dark)">"Voidshard"</span></div>
+      <div class="shot"><img src="img/b-play.png" alt="Voidshard gameplay"></div>
+      <p class="dim small" style="margin-top:20px">Feels like a finished product: menus, power-ups, saved scores, settings, gamepad support.</p>
+    </div>
+  </div>
+  <aside class="notes">Switch to the live demo here if there's time (last slide has the links). Play 20 seconds of each.</aside>
+</section>
+
+<!-- 20 RESULTS -->
+<section class="slide light">
+  <div class="eyebrow">04 · My test</div>
+  <h2>What's actually inside</h2>
+  <div class="row grow" style="gap:70px">
+    <div class="col" style="flex:1.25">
+      <table style="font-size:26px">
+        <tr><th>Feature</th><th style="width:150px">A</th><th style="width:150px">B</th></tr>
+        <tr><td>Ship, rocks, hyperspace, sound</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Enemy ships that shoot back</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Saved high score</td><td class="y">✓</td><td class="y">✓ top 25</td></tr>
+        <tr><td>Phone touch controls</td><td class="y">✓</td><td class="n">—</td></tr>
+        <tr><td>Menus: pause, game over stats</td><td class="n">basic</td><td class="y">✓</td></tr>
+        <tr><td>Power-ups (shield, triple, rapid)</td><td class="n">—</td><td class="y">✓</td></tr>
+        <tr><td>Settings (volume, theme, glow)</td><td class="n">—</td><td class="y">✓</td></tr>
+        <tr><td>Gamepad support</td><td class="n">—</td><td class="y">✓</td></tr>
+        <tr><td>Player accounts + passwords</td><td class="n">—</td><td class="y">✓</td></tr>
+      </table>
+    </div>
+    <div class="col" style="flex:.75; gap:36px">
+      <div class="card" style="flex:none"><div class="num">Lines of code</div><div class="row" style="align-items:baseline; gap:30px"><span class="big-num" style="font-size:84px">422</span><span class="dim">vs</span><span class="big-num" style="font-size:84px; color:var(--orange)">2,516</span></div></div>
+      <div class="card" style="flex:none"><div class="num">Time to write the prompt</div><div class="row" style="align-items:baseline; gap:30px"><span class="big-num" style="font-size:84px">30s</span><span class="dim">vs</span><span class="big-num" style="font-size:84px; color:var(--orange)">~5 min</span></div></div>
+      <p class="dim small">Same idea. About 6× the game.</p>
+    </div>
+  </div>
+  <aside class="notes">I counted these from the actual files. Surprise: A has phone controls and B doesn't, because I never asked either one for them. A got them by luck.</aside>
+</section>
+
+<!-- 21 WHAT I LEARNED -->
+<section class="slide dark">
+  <div class="eyebrow">04 · My test</div>
+  <h2>What I learned</h2>
+  <div class="row">
+    <div class="card"><div class="num">01</div><h3>A vague prompt still works</h3><p class="dim">Game A was playable. But I got <i>a</i> game, not <i>my</i> game. The AI made every choice.</p></div>
+    <div class="card"><div class="num">02</div><h3>The AI knows what to ask</h3><p class="dim">One sentence became exact point values, saucer rules, and a browser audio fix I'd never have thought of.</p></div>
+    <div class="card"><div class="num">03</div><h3>More isn't free</h3><p class="dim">6× the code is 6× more to check. Read the AI's plan and cut what you don't need.</p></div>
+  </div>
+  <div class="grow"></div>
+  <p class="lead" style="color:var(--on-dark); font-size:40px; max-width:1500px"><span style="color:var(--orange)">Next time:</span> let the AI write the spec, cut it down, then build in small steps.</p>
+  <aside class="notes">Wrap up the experiment. The point isn't that A was bad, it's that B was something I could plan, check, and control.</aside>
+</section>
+
+<!-- 22 TAKE HOME -->
+<section class="slide hot">
+  <div class="eyebrow">Take this home</div>
+  <h2>One prompt to start with tomorrow</h2>
+  <div class="row grow">
+    <div class="col" style="flex:.6">
+      <p class="lead" style="font-size:32px">Techniques 1–4 in one prompt. Paste it into any AI chat, fill in your idea, and give the result to your coding tool.</p>
+    </div>
+    <div class="code" style="flex:1.4; align-self:flex-start"><span class="lbl">Prompt · copy &amp; paste</span>You are my prompt engineer for an AI coding agent.
+My idea: <span class="k">[one sentence]</span>
+1. Interview me, one question at a time (max 10).
+2. Write the build prompt with GOAL, STACK,
+   FEATURES, CONSTRAINTS, EXAMPLES, DONE WHEN.
+3. Critique your own prompt and fix the gaps.
+4. Split it into small, testable build steps.
+Wait for my OK between each stage.</div>
+  </div>
+  <aside class="notes">Leave this up while people take photos.</aside>
+</section>
+
+<!-- 23 DEMO / QUESTIONS -->
+<section class="slide dark" style="justify-content:center">
+  <div class="eyebrow">Try them yourself</div>
+  <h1>Questions?</h1>
+  <p class="lead" style="margin-bottom:60px">Both games run in a browser. No install.</p>
+  <div class="row" style="gap:30px">
+    <a class="btn a" href="games/game-a-shard-drift.html" target="_blank">▶ Play game A</a>
+    <a class="btn b" href="games/game-b-voidshard.html" target="_blank">▶ Play game B</a>
+  </div>
+  <aside class="notes">Click to open the games live. Enter starts, arrows move, Space fires.</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="hud"></div>
+<div id="editbar">
+  <span>✏️ Click any text to edit</span>
+  <button id="prevBtn" title="Previous slide">◀</button>
+  <button id="nextBtn" title="Next slide">▶</button>
+  <span class="status" id="saveStatus"></span>
+  <button class="primary" id="saveBtn" title="Ctrl+S">Save</button>
+  <button id="doneBtn" title="E">Done</button>
+</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const notes = document.getElementById('notes');
+  const hud = document.getElementById('hud');
+  let i = 0;
+  try { i = Math.min(slides.length - 1, +(location.hash.slice(1) || 1) - 1); } catch (e) {}
+
+  // page number footer on every slide
+  slides.forEach((s, n) => {
+    const f = document.createElement('div');
+    f.className = 'foot';
+    f.innerHTML = '<span>Let AI write your prompts</span><span>' + (n + 1) + ' / ' + slides.length + '</span>';
+    if (n > 0) s.appendChild(f);
+  });
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = 'scale(' + k + ') translate(-50%, -50%)';
+    stage.style.transformOrigin = '0 0';
+    stage.style.left = '50%'; stage.style.top = '50%';
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    const a = slides[i].querySelector('aside.notes');
+    notes.textContent = a ? a.textContent : '';
+    hud.textContent = (i + 1) + ' / ' + slides.length + '   N = notes · F = fullscreen · E = edit';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  // ---------- Edit mode ----------
+  const EDITABLE = ['h1', 'h2', 'h3', 'p', '.code', 'th', 'td', '.eyebrow', '.label', '.tag', '.num',
+    '.big-num', '.mine', '.who', '.btn', '.arrow', 'span.dim'].map(s => '.slide ' + s).join(',');
+  const saveStatus = document.getElementById('saveStatus');
+  let editing = false, dirty = false, fileHandle = null;
+
+  function typing() {
+    const a = document.activeElement;
+    return a && a.isContentEditable;
+  }
+  function setEditing(on) {
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    document.querySelectorAll(EDITABLE).forEach(el => {
+      if (el.parentElement.closest('[contenteditable="true"]') && on) return; // no nested editors
+      if (on) el.setAttribute('contenteditable', 'true'); else el.removeAttribute('contenteditable');
+    });
+    if (on) notes.setAttribute('contenteditable', 'true'); else notes.removeAttribute('contenteditable');
+    if (!on && document.activeElement) document.activeElement.blur();
+  }
+  document.getElementById('stage').addEventListener('input', () => { dirty = true; saveStatus.textContent = 'Unsaved changes'; });
+  notes.addEventListener('input', () => {
+    const a = slides[i].querySelector('aside.notes');
+    if (a) a.textContent = notes.textContent;
+    dirty = true; saveStatus.textContent = 'Unsaved changes';
+  });
+  // paste as plain text so styles from other apps don't come along
+  document.addEventListener('paste', e => {
+    if (!typing()) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+
+  function cleanHTML() {
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    doc.querySelectorAll('.foot').forEach(el => el.remove());
+    doc.querySelectorAll('.slide.on').forEach(el => el.classList.remove('on'));
+    doc.querySelector('body').classList.remove('editing');
+    if (!doc.querySelector('body').className) doc.querySelector('body').removeAttribute('class');
+    doc.querySelector('#notes').textContent = '';
+    doc.querySelector('#notes').classList.remove('on');
+    doc.querySelector('#hud').textContent = '';
+    doc.querySelector('#saveStatus').textContent = '';
+    ['#stage'].forEach(s => { const el = doc.querySelector(s); el.removeAttribute('style'); });
+    return '<!doctype html>\n' + doc.outerHTML;
+  }
+  async function save() {
+    const html = cleanHTML();
+    try {
+      if (window.showSaveFilePicker) {
+        if (!fileHandle) fileHandle = await showSaveFilePicker({ suggestedName: 'index.html', types: [{ description: 'Slides', accept: { 'text/html': ['.html'] } }] });
+        const w = await fileHandle.createWritable(); await w.write(html); await w.close();
+        dirty = false; saveStatus.textContent = 'Saved ✓';
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') { saveStatus.textContent = 'Save cancelled'; return; }
+    }
+    // fallback: download a copy
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = 'index.html'; a.click();
+    dirty = false; saveStatus.textContent = 'Downloaded copy';
+  }
+  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  document.getElementById('saveBtn').onclick = save;
+  document.getElementById('doneBtn').onclick = () => setEditing(false);
+  document.getElementById('prevBtn').onclick = () => show(i - 1);
+  document.getElementById('nextBtn').onclick = () => show(i + 1);
+  document.getElementById('editbar').addEventListener('click', e => e.stopPropagation());
+
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (editing) save(); return; }
+    if (typing()) { if (e.key === 'Escape') document.activeElement.blur(); return; }
+    if (e.key === 'e' || e.key === 'E') { setEditing(!editing); return; }
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+    if (e.key === 'n' || e.key === 'N') notes.classList.toggle('on');
+    if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  addEventListener('click', e => {
+    if (editing || e.target.closest('a')) return;
+    show(i + (e.clientX > innerWidth / 3 ? 1 : -1));
+  });
+  addEventListener('resize', fit);
+  fit(); show(i);
+</script>
+</body>
+</html>

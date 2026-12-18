@@ -1,6 +1,6 @@
 # Cade's Projects
 
-This repo holds two kinds of projects: **three Asteroids-style arcade games** and **StockSight (MarketMag)**, a full-stack stock prediction web app. Each folder has its own README explaining what it is, why it exists, and how to run it.
+This repo holds **three Asteroids-style arcade games**, **StockSight (MarketMag)**, a full-stack stock prediction web app, and a **presentation on vibe coding** that uses two of the games as its case study. Each folder has its own README explaining what it is, why it exists, and how to run it.
 
 ## What's in here
 
@@ -11,6 +11,7 @@ This repo holds two kinds of projects: **three Asteroids-style arcade games** an
 | ↳ [`2-voidshard-detailed/`](asteroids-games/2-voidshard-detailed/) | **VOIDSHARD**: a feature-rich version with saucers, power-ups, accounts, leaderboards and settings (~2,500 lines) | The "full game" version, polished and expanded | `index.html` |
 | ↳ [`3-negative-space-hyperbolic/`](asteroids-games/3-negative-space-hyperbolic/) | **Negative Space**: the game played on a curved, hyperbolic surface | An experiment in non-Euclidean geometry: real hyperbolic math, not a visual effect | `index.html` |
 | [`stocksight/`](stocksight/) | **MarketMag**: AI stock prediction app (Python FastAPI backend + React frontend) | Shows live market data and publishes daily AI price forecasts. For education only, not financial advice | Double-click `stocksight/START_HERE.bat` |
+| [`vibe-coding-presentation/`](vibe-coding-presentation/) | **Vibe Coding: Let AI Write Your Prompts**, a slide deck (web, PowerPoint and PDF) | Teaches a method for getting better results from AI coding tools, using Shard Drift (hand-written prompt) vs VOIDSHARD (AI-written prompts) as the experiment | Open `index.html`, or the `.pptx` / `.pdf` |
 
 ## Quick start
 

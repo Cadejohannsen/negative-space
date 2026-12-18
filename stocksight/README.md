@@ -10,6 +10,31 @@ This tool is for educational purposes only. It is NOT financial advice. The mode
 
 Double-click **`START_HERE.bat`**. It installs anything missing, starts the backend and frontend, and opens http://localhost:5173.
 
+## 🗂️ What's in this folder
+
+> The app is called **MarketMag**; the project folder is named **stocksight**, its original working name. Both refer to the same project.
+
+| Item | What it is | Purpose |
+|---|---|---|
+| `START_HERE.bat` | One-click Windows launcher | Installs dependencies if needed, starts both servers, opens the browser. **Use this to run the app** |
+| `start.bat`, `start.ps1`, `launcher.py` | Alternative launchers (batch, PowerShell, Python) | Other ways to start the same app |
+| [`backend/`](backend/) | Python FastAPI server | Market data, AI models, accounts, daily prediction job, SQLite database |
+| ↳ `backend/app/` | The server's source code | Everything the running app uses |
+| ↳ `backend/tests/` | pytest test suite | Checks the API, login, features and that the models don't "peek" at future data |
+| ↳ [`backend/research/`](backend/research/) | Offline experiments | Backtests and simulations used to choose and validate the AI model. Not part of the running app |
+| [`frontend/`](frontend/) | React + TypeScript + Vite website | Everything you see in the browser: charts, dashboard, settings, login |
+| [`docs/`](docs/) | Write-ups and diagrams | Architecture diagram, model accuracy study, news-sentiment experiment, one-year simulation results |
+| [`presentation/`](presentation/) | MVP slide deck | Slides presenting the project (problem, architecture, model, results, demo) |
+| [`tools/`](tools/) | Helper scripts | `log_prompt.py` adds dated entries to `PROMPT_LOG.txt` |
+| `fetch_accuracy.py`, `run_accuracy_fetch.bat` | Accuracy snapshot script | Pulls the AI's current track record from the running backend and appends it to `accuracy_log.txt` |
+| `accuracy_log.txt` | Accuracy history | Saved snapshots of how the daily forecasts performed |
+| `PROJECT_CHANGES.md` | Implementation log | What was built and changed, step by step |
+| `PROMPT_LOG.txt` | Prompt history | Dated record of every prompt given while building MarketMag |
+| `SCROLL_INTRO.md` | Feature guide | How the scroll-driven welcome animation works and how to change it |
+| `backend/.env.example` | Settings template | Copy to `backend/.env` to change caching, ports, the model, the scheduler and more |
+
+Not in this repo on purpose: the user database (`backend/data/`), the `.env` file, `node_modules/` and the Python `venv/`. They're created on your machine when you run the app.
+
 ## Features
 
 ### Live market data (Yahoo Finance via `yfinance`)

@@ -1,0 +1,380 @@
+======================================================================
+  STOCKSIGHT ACCURACY SNAPSHOT — Friday, October 30 2026  13:39
+======================================================================
+
+OVERALL TRACK RECORD
+----------------------------------------
+  Next-day direction correct : 36.7%  (30 forecasts scored)
+  5-day direction correct    : N/A  (0 forecasts scored)
+  5-day close inside range   : N/A  (target ~90%)
+
+TODAY'S PREDICTIONS  (as of 2026-10-30, 30 tickers)
+----------------------------------------
+  Bullish: 7  |  Bearish: 15  |  Neutral: 8
+
+  TOP 5 BULLISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  NFLX       $62.08     $71.10  +14.53%       44.0%
+  ORCL      $130.67    $138.16   +5.73%       48.4%
+  GOOGL     $279.84    $291.95   +4.33%       46.2%
+  NVDA      $204.64    $212.48   +3.83%       52.7%
+  UNH       $406.97    $416.67   +2.38%       48.4%
+
+  TOP 5 BEARISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  BRK-B     $542.49    $508.28   -6.31%       37.4%
+  XOM       $187.25    $177.62   -5.14%       44.0%
+  V         $413.59    $394.47   -4.62%       44.0%
+  AMZN      $240.35    $230.81   -3.97%       54.9%
+  ADBE      $250.23    $241.00   -3.69%       49.5%
+
+LAST 10 SCORED FORECASTS
+----------------------------------------
+  Date         Ticker      Close   Pred 1d  Actual 1d  Result
+  -----------  -------   -------  --------  ---------  ------
+  2026-10-29   ADBE      $248.12   $242.75    $250.23  wrong
+  2026-10-29   ORCL      $139.56   $140.27    $130.67  wrong
+  2026-10-29   CRM       $230.90   $231.36    $229.17  wrong
+  2026-10-29   PEP       $133.79   $133.63    $137.34  wrong
+  2026-10-29   KO         $92.82    $92.31     $94.08  wrong
+  2026-10-29   BAC        $51.14    $51.25     $50.01  wrong
+  2026-10-29   DIS       $110.91   $110.79    $110.94  wrong
+  2026-10-29   AMD       $566.42   $572.36    $504.80  wrong
+  2026-10-29   NFLX       $62.05    $63.17     $62.08  RIGHT
+  2026-10-29   COST      $996.08   $997.89  $1,012.28  RIGHT
+
+======================================================================
+======================================================================
+  STOCKSIGHT ACCURACY SNAPSHOT — Friday, November 06 2026  10:40
+======================================================================
+
+OVERALL TRACK RECORD
+----------------------------------------
+  Next-day direction correct : 38.3%  (60 forecasts scored)
+  5-day direction correct    : 43.3%  (30 forecasts scored)
+  5-day close inside range   : 50.0%  (target ~90%)
+
+TODAY'S PREDICTIONS  (as of 2026-11-05, 30 tickers)
+----------------------------------------
+  Bullish: 10  |  Bearish: 15  |  Neutral: 5
+
+  TOP 5 BULLISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  NFLX       $65.56     $76.32  +16.42%       46.2%
+  AMD       $404.40    $460.46  +13.86%       49.5%
+  NVDA      $181.60    $200.40  +10.35%       49.5%
+  ORCL      $115.16    $125.40   +8.89%       48.4%
+  GOOGL     $282.57    $302.63   +7.10%       52.7%
+
+  TOP 5 BEARISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  BRK-B     $572.33    $534.72   -6.57%       35.2%
+  MSFT      $535.93    $504.67   -5.83%       50.5%
+  V         $422.59    $400.62   -5.20%       47.3%
+  XOM       $165.30    $158.23   -4.28%       45.1%
+  AMZN      $260.21    $251.19   -3.47%       54.9%
+
+LAST 10 SCORED FORECASTS
+----------------------------------------
+  Date         Ticker      Close   Pred 1d  Actual 1d  Result
+  -----------  -------   -------  --------  ---------  ------
+  2026-10-30   ADBE      $250.23   $247.50    $251.47  wrong
+  2026-10-30   ORCL      $130.67   $131.16    $119.22  wrong
+  2026-10-30   CRM       $229.17   $228.77    $226.18  RIGHT
+  2026-10-30   PEP       $137.34   $137.74    $140.42  RIGHT
+  2026-10-30   KO         $94.08    $93.90     $95.83  wrong
+  2026-10-30   BAC        $50.01    $50.09     $49.57  wrong
+  2026-10-30   DIS       $110.94   $110.85    $113.11  wrong
+  2026-10-30   AMD       $504.80   $504.49    $466.84  RIGHT
+  2026-10-30   NFLX       $62.08    $63.59     $62.34  RIGHT
+  2026-10-30   COST     $1,012.28 $1,009.50  $1,040.55  wrong
+
+======================================================================
+======================================================================
+  STOCKSIGHT ACCURACY SNAPSHOT — Friday, November 06 2026  13:37
+======================================================================
+
+OVERALL TRACK RECORD
+----------------------------------------
+  Next-day direction correct : 48.9%  (90 forecasts scored)
+  5-day direction correct    : 41.7%  (60 forecasts scored)
+  5-day close inside range   : 60.0%  (target ~90%)
+
+TODAY'S PREDICTIONS  (as of 2026-11-06, 30 tickers)
+----------------------------------------
+  Bullish: 9  |  Bearish: 13  |  Neutral: 8
+
+  TOP 5 BULLISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  NFLX       $63.41     $71.03  +12.01%       46.2%
+  AMD       $449.04    $495.86  +10.43%       48.4%
+  NVDA      $186.64    $202.16   +8.32%       46.2%
+  GOOGL     $284.78    $307.01   +7.81%       41.8%
+  ORCL      $116.10    $124.62   +7.34%       50.5%
+
+  TOP 5 BEARISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  BRK-B     $570.89    $529.92   -7.18%       35.2%
+  XOM       $165.87    $156.57   -5.60%       46.2%
+  MSFT      $530.61    $503.71   -5.07%       46.2%
+  V         $422.65    $401.80   -4.93%       46.2%
+  AMZN      $259.30    $251.47   -3.02%       57.1%
+
+LAST 10 SCORED FORECASTS
+----------------------------------------
+  Date         Ticker      Close   Pred 1d  Actual 1d  Result
+  -----------  -------   -------  --------  ---------  ------
+  2026-11-05   ADBE      $246.44   $245.59    $239.30  RIGHT
+  2026-11-05   ORCL      $115.16   $117.40    $116.10  RIGHT
+  2026-11-05   CRM       $222.41   $223.05    $213.65  wrong
+  2026-11-05   PEP       $142.71   $142.93    $141.34  wrong
+  2026-11-05   KO         $95.73    $95.71     $95.67  RIGHT
+  2026-11-05   BAC        $49.76    $49.49     $49.42  RIGHT
+  2026-11-05   DIS       $117.22   $116.42    $116.75  RIGHT
+  2026-11-05   AMD       $404.40   $410.45    $449.04  RIGHT
+  2026-11-05   NFLX       $65.56    $67.62     $63.41  wrong
+  2026-11-05   COST     $1,065.59 $1,062.94  $1,053.56  RIGHT
+
+======================================================================
+======================================================================
+  STOCKSIGHT ACCURACY SNAPSHOT — Saturday, November 07 2026  13:37
+======================================================================
+
+OVERALL TRACK RECORD
+----------------------------------------
+  Next-day direction correct : 48.9%  (90 forecasts scored)
+  5-day direction correct    : 41.7%  (60 forecasts scored)
+  5-day close inside range   : 60.0%  (target ~90%)
+
+TODAY'S PREDICTIONS  (as of 2026-11-06, 30 tickers)
+----------------------------------------
+  Bullish: 9  |  Bearish: 13  |  Neutral: 8
+
+  TOP 5 BULLISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  NFLX       $63.41     $71.03  +12.01%       46.2%
+  AMD       $449.04    $495.86  +10.43%       48.4%
+  NVDA      $186.64    $202.16   +8.32%       46.2%
+  GOOGL     $284.78    $307.01   +7.81%       41.8%
+  ORCL      $116.10    $124.62   +7.34%       50.5%
+
+  TOP 5 BEARISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  BRK-B     $570.89    $529.92   -7.18%       35.2%
+  XOM       $165.87    $156.57   -5.60%       46.2%
+  MSFT      $530.61    $503.71   -5.07%       46.2%
+  V         $422.65    $401.80   -4.93%       46.2%
+  AMZN      $259.30    $251.47   -3.02%       57.1%
+
+LAST 10 SCORED FORECASTS
+----------------------------------------
+  Date         Ticker      Close   Pred 1d  Actual 1d  Result
+  -----------  -------   -------  --------  ---------  ------
+  2026-11-05   ADBE      $246.44   $245.59    $239.30  RIGHT
+  2026-11-05   ORCL      $115.16   $117.40    $116.10  RIGHT
+  2026-11-05   CRM       $222.41   $223.05    $213.65  wrong
+  2026-11-05   PEP       $142.71   $142.93    $141.34  wrong
+  2026-11-05   KO         $95.73    $95.71     $95.67  RIGHT
+  2026-11-05   BAC        $49.76    $49.49     $49.42  RIGHT
+  2026-11-05   DIS       $117.22   $116.42    $116.75  RIGHT
+  2026-11-05   AMD       $404.40   $410.45    $449.04  RIGHT
+  2026-11-05   NFLX       $65.56    $67.62     $63.41  wrong
+  2026-11-05   COST     $1,065.59 $1,062.94  $1,053.56  RIGHT
+
+======================================================================
+======================================================================
+  STOCKSIGHT ACCURACY SNAPSHOT — Sunday, November 08 2026  13:37
+======================================================================
+
+OVERALL TRACK RECORD
+----------------------------------------
+  Next-day direction correct : 48.9%  (90 forecasts scored)
+  5-day direction correct    : 41.7%  (60 forecasts scored)
+  5-day close inside range   : 60.0%  (target ~90%)
+
+TODAY'S PREDICTIONS  (as of 2026-11-06, 30 tickers)
+----------------------------------------
+  Bullish: 9  |  Bearish: 13  |  Neutral: 8
+
+  TOP 5 BULLISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  NFLX       $63.41     $71.03  +12.01%       46.2%
+  AMD       $449.04    $495.86  +10.43%       48.4%
+  NVDA      $186.64    $202.16   +8.32%       46.2%
+  GOOGL     $284.78    $307.01   +7.81%       41.8%
+  ORCL      $116.10    $124.62   +7.34%       50.5%
+
+  TOP 5 BEARISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  BRK-B     $570.89    $529.92   -7.18%       35.2%
+  XOM       $165.87    $156.57   -5.60%       46.2%
+  MSFT      $530.61    $503.71   -5.07%       46.2%
+  V         $422.65    $401.80   -4.93%       46.2%
+  AMZN      $259.30    $251.47   -3.02%       57.1%
+
+LAST 10 SCORED FORECASTS
+----------------------------------------
+  Date         Ticker      Close   Pred 1d  Actual 1d  Result
+  -----------  -------   -------  --------  ---------  ------
+  2026-11-05   ADBE      $246.44   $245.59    $239.30  RIGHT
+  2026-11-05   ORCL      $115.16   $117.40    $116.10  RIGHT
+  2026-11-05   CRM       $222.41   $223.05    $213.65  wrong
+  2026-11-05   PEP       $142.71   $142.93    $141.34  wrong
+  2026-11-05   KO         $95.73    $95.71     $95.67  RIGHT
+  2026-11-05   BAC        $49.76    $49.49     $49.42  RIGHT
+  2026-11-05   DIS       $117.22   $116.42    $116.75  RIGHT
+  2026-11-05   AMD       $404.40   $410.45    $449.04  RIGHT
+  2026-11-05   NFLX       $65.56    $67.62     $63.41  wrong
+  2026-11-05   COST     $1,065.59 $1,062.94  $1,053.56  RIGHT
+
+======================================================================
+======================================================================
+  STOCKSIGHT ACCURACY SNAPSHOT — Monday, November 09 2026  13:37
+======================================================================
+
+OVERALL TRACK RECORD
+----------------------------------------
+  Next-day direction correct : 47.5%  (120 forecasts scored)
+  5-day direction correct    : 41.7%  (60 forecasts scored)
+  5-day close inside range   : 60.0%  (target ~90%)
+
+TODAY'S PREDICTIONS  (as of 2026-11-09, 30 tickers)
+----------------------------------------
+  Bullish: 8  |  Bearish: 14  |  Neutral: 8
+
+  TOP 5 BULLISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  NFLX       $63.95     $75.31  +17.77%       45.6%
+  NVDA      $178.67    $196.56  +10.01%       46.7%
+  ORCL      $119.79    $129.67   +8.24%       50.0%
+  AMD       $508.58    $540.99   +6.37%       60.0%
+  GOOGL     $288.15    $304.35   +5.62%       48.9%
+
+  TOP 5 BEARISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  BRK-B     $575.25    $533.85   -7.20%       34.4%
+  XOM       $164.73    $155.74   -5.46%       48.9%
+  MSFT      $545.18    $519.32   -4.74%       47.8%
+  COST     $1,066.18  $1,021.68   -4.17%       47.8%
+  PG        $168.32    $161.76   -3.90%       51.1%
+
+LAST 10 SCORED FORECASTS
+----------------------------------------
+  Date         Ticker      Close   Pred 1d  Actual 1d  Result
+  -----------  -------   -------  --------  ---------  ------
+  2026-11-06   ADBE      $239.30   $236.63    $237.32  RIGHT
+  2026-11-06   ORCL      $116.10   $117.74    $119.79  RIGHT
+  2026-11-06   CRM       $213.65   $213.49    $214.94  wrong
+  2026-11-06   PEP       $141.34   $142.51    $141.88  RIGHT
+  2026-11-06   KO         $95.67    $95.62     $96.03  wrong
+  2026-11-06   BAC        $49.42    $49.39     $50.55  wrong
+  2026-11-06   DIS       $116.75   $116.44    $119.12  wrong
+  2026-11-06   AMD       $449.04   $456.38    $508.58  RIGHT
+  2026-11-06   NFLX       $63.41    $64.80     $63.95  RIGHT
+  2026-11-06   COST     $1,053.56 $1,049.40  $1,066.18  wrong
+
+======================================================================
+======================================================================
+  STOCKSIGHT ACCURACY SNAPSHOT — Tuesday, November 10 2026  13:37
+======================================================================
+
+OVERALL TRACK RECORD
+----------------------------------------
+  Next-day direction correct : 46.7%  (150 forecasts scored)
+  5-day direction correct    : 41.7%  (60 forecasts scored)
+  5-day close inside range   : 60.0%  (target ~90%)
+
+TODAY'S PREDICTIONS  (as of 2026-11-10, 30 tickers)
+----------------------------------------
+  Bullish: 8  |  Bearish: 15  |  Neutral: 7
+
+  TOP 5 BULLISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  NFLX       $63.26     $73.49  +16.16%       45.1%
+  NVDA      $168.89    $189.18  +12.01%       46.2%
+  ORCL      $117.98    $128.29   +8.74%       49.5%
+  AMD       $515.21    $545.03   +5.79%       60.4%
+  GOOGL     $287.38    $303.96   +5.77%       48.4%
+
+  TOP 5 BEARISH (5-day expected return)
+  Ticker      Close    Pred 5d   Return    Backtest
+  -------   -------  ---------  -------   ---------
+  BRK-B     $583.34    $540.50   -7.34%       34.1%
+  MSFT      $533.16    $506.12   -5.07%       49.5%
+  XOM       $164.47    $156.41   -4.90%       48.4%
+  COST     $1,066.14  $1,017.03   -4.61%       48.4%
+  V         $423.00    $409.44   -3.21%       45.1%
+
+LAST 10 SCORED FORECASTS
+----------------------------------------
+  Date         Ticker      Close   Pred 1d  Actual 1d  Result
+  -----------  -------   -------  --------  ---------  ------
+  2026-11-09   ADBE      $237.32   $235.80    $236.70  RIGHT
+  2026-11-09   ORCL      $119.79   $122.32    $117.98  wrong
+  2026-11-09   CRM       $214.94   $214.44    $213.48  RIGHT
+  2026-11-09   PEP       $141.88   $141.46    $143.61  wrong
+  2026-11-09   KO         $96.03    $96.02     $96.91  wrong
+  2026-11-09   BAC        $50.55    $50.42     $50.68  wrong
+  2026-11-09   DIS       $119.12   $119.07    $119.21  wrong
+  2026-11-09   AMD       $508.58   $514.47    $515.21  RIGHT
+  2026-11-09   NFLX       $63.95    $66.24     $63.26  wrong
+  2026-11-09   COST     $1,066.18 $1,060.88  $1,066.14  RIGHT
+
+======================================================================
+======================================================================
+  STOCKSIGHT ACCURACY SNAPSHOT — Friday, November 13 2026  13:37
+======================================================================
+
+OVERALL TRACK RECORD  (model: pooled_gbm)
+----------------------------------------
+  Next-day direction correct : 55.0%  (60 forecasts scored, always-up 71.7%)
+  5-day direction correct    : N/A  (0 forecasts scored, always-up N/A)
+  5-day close inside range   : N/A  (target ~90%)
+  Bullish/Bearish calls right: N/A  (0 calls scored, 5 days)
+  Validation year (1d)      : 50.3%  (always-up 50.6%, 2025-11-12 to 2026-11-12)
+  Validation year (5d)      : 50.9%  (always-up 51.6%, 2025-11-06 to 2026-11-06)
+
+  Earlier model random_forest (2026-10-29 to 2026-11-10):
+    next day 47.8% of 180 (always-up 57.2%), 5 days 41.7% of 120, inside range 64.2%
+
+TODAY'S PREDICTIONS  (as of 2026-11-13, 30 tickers)
+----------------------------------------
+  Bullish: 0  |  Bearish: 0  |  Neutral: 30
+
+  HIGHEST / LOWEST CHANCE UP (5 days)
+  AMD      52.8%
+  ORCL     52.5%
+  AVGO     52.5%
+  V        51.6%
+  MA       51.6%
+  JPM      51.5%
+
+LAST 10 SCORED FORECASTS
+----------------------------------------
+  Date         Ticker      Close   Pred 1d  Actual 1d  Result
+  -----------  -------   -------  --------  ---------  ------
+  2026-11-12   AAPL      $354.88   $354.82    $356.27  wrong
+  2026-11-12   ADBE      $238.54   $238.47    $243.08  wrong
+  2026-11-12   AMD       $585.30   $584.36    $534.06  RIGHT
+  2026-11-12   AMZN      $267.44   $267.35    $266.66  RIGHT
+  2026-11-12   AVGO      $364.36   $363.96    $347.01  RIGHT
+  2026-11-12   BAC        $50.51    $50.49     $51.02  wrong
+  2026-11-12   BRK-B     $589.83   $589.75    $592.94  wrong
+  2026-11-12   COST     $1,092.21 $1,091.82  $1,106.21  wrong
+  2026-11-12   CRM       $217.57   $217.44    $217.84  wrong
+  2026-11-12   DIS       $118.23   $118.22    $118.97  wrong
+
+======================================================================

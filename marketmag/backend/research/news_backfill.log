@@ -1,0 +1,105 @@
+2026-11-13 11:39:37,510 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for SPY; they stay empty
+2026-11-13 11:39:37,551 INFO News stored for SPY: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 11:40:40,341 WARNING GDELT request failed (attempt 1/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 6s
+2026-11-13 11:40:58,237 WARNING GDELT request failed (attempt 2/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 11:41:21,030 WARNING GDELT request failed (attempt 3/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 18s
+2026-11-13 11:41:49,822 WARNING GDELT request failed (attempt 4/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 11:42:25,245 WARNING GDELT request failed (attempt 5/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 30s
+2026-11-13 11:43:07,766 WARNING GDELT request failed (attempt 6/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 36s
+2026-11-13 11:43:43,767 ERROR News fetch FAILED for QQQ 2017-01-01..2026-11-12: HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us. Its news features stay empty for these days.
+2026-11-13 11:44:23,888 WARNING GDELT request failed (attempt 1/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 6s
+2026-11-13 11:44:46,485 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for AAPL; they stay empty
+2026-11-13 11:44:46,530 INFO News stored for AAPL: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 11:45:27,965 WARNING GDELT request failed (attempt 1/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 6s
+2026-11-13 11:45:45,830 WARNING GDELT request failed (attempt 2/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 11:46:09,578 WARNING GDELT request failed (attempt 3/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 18s
+2026-11-13 11:46:38,510 WARNING GDELT request failed (attempt 4/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 11:47:14,948 WARNING GDELT request failed (attempt 5/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 30s
+2026-11-13 11:48:15,341 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for MSFT; they stay empty
+2026-11-13 11:48:15,398 INFO News stored for MSFT: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 11:48:31,617 WARNING GDELT request failed (attempt 1/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 6s
+2026-11-13 11:48:48,917 WARNING GDELT request failed (attempt 2/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 11:49:41,832 WARNING GDELT request failed (attempt 1/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 6s
+2026-11-13 11:49:59,306 WARNING GDELT request failed (attempt 2/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 11:50:24,173 WARNING GDELT request failed (attempt 3/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 18s
+2026-11-13 11:50:52,967 WARNING GDELT request failed (attempt 4/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 11:51:27,934 WARNING GDELT request failed (attempt 5/6): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 30s
+2026-11-13 11:52:14,318 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 11:52:37,879 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 11:53:13,899 WARNING GDELT request failed (attempt 3/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 36s
+2026-11-13 11:54:03,251 WARNING GDELT request failed (attempt 4/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 48s
+2026-11-13 11:55:03,439 WARNING GDELT request failed (attempt 5/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 60s
+2026-11-13 11:56:15,046 WARNING GDELT request failed (attempt 6/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 72s
+2026-11-13 11:57:36,727 WARNING GDELT request failed (attempt 7/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 84s
+2026-11-13 11:59:40,046 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 12:00:05,002 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 12:00:43,389 WARNING GDELT request failed (attempt 3/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 36s
+2026-11-13 12:01:32,587 WARNING GDELT request failed (attempt 4/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 48s
+2026-11-13 12:02:36,933 WARNING GDELT request failed (attempt 5/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 60s
+2026-11-13 12:03:47,930 WARNING GDELT request failed (attempt 6/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 72s
+2026-11-13 12:05:11,045 WARNING GDELT request failed (attempt 7/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 84s
+2026-11-13 12:06:51,799 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for QQQ; they stay empty
+2026-11-13 12:06:51,846 INFO News stored for QQQ: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 12:07:16,386 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 12:07:39,538 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 12:08:49,571 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for NVDA; they stay empty
+2026-11-13 12:08:49,612 INFO News stored for NVDA: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 12:09:13,591 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 12:09:35,460 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 12:10:09,853 WARNING GDELT request failed (attempt 3/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 36s
+2026-11-13 12:11:01,909 WARNING GDELT request failed (attempt 4/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 48s
+2026-11-13 12:12:05,227 WARNING GDELT request failed (attempt 5/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 60s
+2026-11-13 12:13:16,517 WARNING GDELT request failed (attempt 6/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 72s
+2026-11-13 12:14:37,801 WARNING GDELT request failed (attempt 7/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 84s
+2026-11-13 12:16:49,973 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for GOOGL; they stay empty
+2026-11-13 12:16:50,018 INFO News stored for GOOGL: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 12:17:15,646 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 12:17:38,944 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 12:19:16,144 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for AMZN; they stay empty
+2026-11-13 12:19:16,181 INFO News stored for AMZN: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 12:20:05,382 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 12:20:32,310 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for META; they stay empty
+2026-11-13 12:20:32,353 INFO News stored for META: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 12:20:56,687 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 12:21:19,159 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 12:21:54,166 WARNING GDELT request failed (attempt 3/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 36s
+2026-11-13 12:22:41,148 WARNING GDELT request failed (attempt 4/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 48s
+2026-11-13 12:24:18,371 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for TSLA; they stay empty
+2026-11-13 12:24:18,414 INFO News stored for TSLA: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 12:24:40,691 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 12:25:04,585 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 12:25:40,197 WARNING GDELT request failed (attempt 3/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 36s
+2026-11-13 12:26:27,321 WARNING GDELT request failed (attempt 4/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 48s
+2026-11-13 12:27:54,633 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 12:28:18,487 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 12:28:53,107 WARNING GDELT request failed (attempt 3/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 36s
+2026-11-13 12:29:43,253 WARNING GDELT has no record for 47 of the days 2017-01-01..2026-11-12 for AVGO; they stay empty
+2026-11-13 12:29:43,296 INFO News stored for AVGO: 2017-01-01..2026-11-12 (3556 days)
+2026-11-13 12:30:05,237 WARNING GDELT request failed (attempt 1/10): HTTP 200: Parentheses may only be used around OR'd statements.; retrying in 12s
+2026-11-13 12:30:33,038 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 12:31:14,175 WARNING GDELT request failed (attempt 3/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 36s
+2026-11-13 12:32:01,637 WARNING GDELT request failed (attempt 4/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 48s
+2026-11-13 12:33:00,989 WARNING GDELT request failed (attempt 5/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 60s
+2026-11-13 12:34:13,993 WARNING GDELT request failed (attempt 6/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 72s
+2026-11-13 12:35:38,199 WARNING GDELT request failed (attempt 7/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 84s
+2026-11-13 12:37:14,105 WARNING GDELT request failed (attempt 8/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 96s
+2026-11-13 12:39:00,811 WARNING GDELT request failed (attempt 9/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 108s
+2026-11-13 12:41:00,501 WARNING GDELT request failed (attempt 10/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 120s
+2026-11-13 12:43:00,503 ERROR News fetch FAILED for BRK-B 2017-01-01..2026-11-12: HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us. Its news features stay empty for these days.
+2026-11-13 12:43:12,487 WARNING GDELT request failed (attempt 1/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 12s
+2026-11-13 12:43:34,123 WARNING GDELT request failed (attempt 2/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 24s
+2026-11-13 12:44:08,864 WARNING GDELT request failed (attempt 3/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 36s
+2026-11-13 12:44:55,247 WARNING GDELT request failed (attempt 4/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 48s
+2026-11-13 12:45:54,800 WARNING GDELT request failed (attempt 5/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 60s
+2026-11-13 12:47:05,489 WARNING GDELT request failed (attempt 6/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 72s
+2026-11-13 12:48:27,655 WARNING GDELT request failed (attempt 7/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 84s
+2026-11-13 12:50:02,493 WARNING GDELT request failed (attempt 8/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 96s
+2026-11-13 12:51:49,150 WARNING GDELT request failed (attempt 9/10): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 108s
+2026-11-13 13:12:57,212 WARNING GDELT request failed (attempt 1/8): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 30s
+2026-11-13 13:13:37,332 WARNING GDELT request failed (attempt 2/8): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 60s
+2026-11-13 13:14:47,279 WARNING GDELT request failed (attempt 3/8): HTTP 200: Parentheses may only be used around OR'd statements.; retrying in 90s
+2026-11-13 13:16:27,443 WARNING GDELT request failed (attempt 4/8): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 120s
+2026-11-13 13:18:38,422 WARNING GDELT request failed (attempt 5/8): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 150s
+2026-11-13 13:21:19,601 WARNING GDELT request failed (attempt 6/8): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 180s
+2026-11-13 13:24:29,276 WARNING GDELT request failed (attempt 7/8): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 210s
+2026-11-13 13:28:10,393 WARNING GDELT request failed (attempt 8/8): HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic us; retrying in 240s

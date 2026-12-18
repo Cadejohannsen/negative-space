@@ -1,0 +1,16 @@
+rows 237404  feats 42  blocks 8
+block 1/8  27s
+block 2/8  55s
+block 3/8  87s
+block 4/8  120s
+block 5/8  154s
+block 6/8  189s
+block 7/8  225s
+block 8/8  262s
+      variant  h     n  always_up  plain  lean_up      deltas  conf_share  conf_acc  band90 months_lean>=up
+      clf_105  1 15000       51.6   50.4     50.7         0,1        25.2      49.3     NaN           20/25
+      clf_105  5 14880       53.0   50.2     53.0      0.08,1        19.8      51.2    89.9           25/25
+clf_105_l1000  1 15000       51.6   50.0     51.5      0.08,1        24.1      48.3     NaN           24/25
+clf_105_l1000  5 14880       53.0   51.1     53.0           1        20.3      50.4    89.9           25/25
+       clf_30  1 15000       51.6   51.1     51.6 0.05,0.08,1        23.5      53.4     NaN           21/25
+       clf_30  5 14880       53.0   51.3     53.0           1        24.3      53.3    90.0           25/25
